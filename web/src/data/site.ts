@@ -52,6 +52,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'Updates', href: '/updates' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ];
 

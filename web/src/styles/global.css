@@ -49,6 +49,8 @@ body {
   font-family: var(--font); font-size: 17px; line-height: 1.6; font-weight: 350;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+/* `hidden` must always win over component display rules (form success messages, filters, etc.) */
+[hidden] { display: none !important; }
 img, svg, video, iframe { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
@@ -81,6 +83,8 @@ strong { font-weight: 600; }
 .g4 { grid-template-columns: repeat(4, 1fr); }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .split-top { align-items: start; }
+/* Let grid columns shrink below their content (wide tables scroll inside .table-wrap instead of pushing the page). */
+.split > *, .grid > * { min-width: 0; }
 .split-5-7 { grid-template-columns: 5fr 7fr; }
 .split-7-5 { grid-template-columns: 7fr 5fr; }
 .stack > * + * { margin-top: 1rem; }

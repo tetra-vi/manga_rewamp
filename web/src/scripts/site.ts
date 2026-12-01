@@ -75,7 +75,9 @@ function counters() {
     };
     requestAnimationFrame(step);
   }), { threshold: 0.6 });
-  els.forEach((e) => io.observe(e));
+  // Wait for the opening animation to lift before counting the hero numbers.
+  const wait = document.documentElement.classList.contains('has-intro') ? 2300 : 0;
+  setTimeout(() => els.forEach((e) => io.observe(e)), wait);
 }
 
 function video() {
@@ -271,6 +273,25 @@ function tilt() {
   });
 }
 
+// Opening animation on the home page: tidy up when it ends, and let visitors skip it.
+function intro() {
+  const h = document.documentElement;
+  const el = $('[data-intro]');
+  if (!el || !h.classList.contains('has-intro')) { el?.remove(); return; }
+  const finish = () => { h.classList.remove('has-intro'); el.remove(); };
+  el.addEventListener('animationend', (e) => { if (e.target === el && e.animationName === 'introLift') finish(); });
+  const skip = () => {
+    if (el.classList.contains('skip')) return;
+    h.style.setProperty('--intro-delay', '0.35s');
+    el.classList.add('skip');
+  };
+  el.addEventListener('click', skip);
+  addEventListener('keydown', skip, { once: true });
+  addEventListener('wheel', skip, { once: true, passive: true });
+  addEventListener('touchmove', skip, { once: true, passive: true });
+}
+
 export function init() {
+  intro();
   header(); reveal(); counters(); video(); lightbox(); filters(); carousel(); forms(); accordions(); scrollFx(); tilt();
 }

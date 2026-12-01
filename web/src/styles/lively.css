@@ -156,14 +156,14 @@
   .js :is(.reveal-left, .reveal-right, .reveal-zoom).in { opacity: 1; translate: none; scale: none; }
 
   /* Children of .enter rise in one after another on page load */
-  .js .enter > * { animation: enterUp 1s var(--ease) both; }
-  .js .enter > :nth-child(2) { animation-delay: .12s; }
-  .js .enter > :nth-child(3) { animation-delay: .24s; }
-  .js .enter > :nth-child(4) { animation-delay: .36s; }
-  .js .enter > :nth-child(5) { animation-delay: .48s; }
-  .js .enter > :nth-child(n + 6) { animation-delay: .6s; }
-  .js .enter-img { animation: enterImg 1.5s var(--ease) both; }
-  .js .enter-img.kenburns { animation: enterImg 1.5s var(--ease) both, kenburns 24s ease-in-out infinite alternate; }
+  .js .enter > * { animation: enterUp 1s var(--ease) both; animation-delay: var(--intro-delay, 0s); }
+  .js .enter > :nth-child(2) { animation-delay: calc(var(--intro-delay, 0s) + .12s); }
+  .js .enter > :nth-child(3) { animation-delay: calc(var(--intro-delay, 0s) + .24s); }
+  .js .enter > :nth-child(4) { animation-delay: calc(var(--intro-delay, 0s) + .36s); }
+  .js .enter > :nth-child(5) { animation-delay: calc(var(--intro-delay, 0s) + .48s); }
+  .js .enter > :nth-child(n + 6) { animation-delay: calc(var(--intro-delay, 0s) + .6s); }
+  .js .enter-img { animation: enterImg 1.5s var(--ease) var(--intro-delay, 0s) both; }
+  .js .enter-img.kenburns { animation: enterImg 1.5s var(--ease) var(--intro-delay, 0s) both, kenburns 24s ease-in-out infinite alternate; }
 
   /* Check-list ticks pop in when revealed */
   .js .reveal .check-list li::before, .js .reveal.check-list li::before { transform: scale(0); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .2s; }
@@ -276,3 +276,36 @@ th { background: #e3f1fa; color: #213f96; }
 .btn-primary:hover { background-position: 100% 0; }
 .btn-ghost { border-color: rgb(30 168 223 / 35%); }
 .btn-ghost:hover { background: #e3f2fb; border-color: #1ea8df; }
+
+/* ═════════ Opening animation (home page, once per visit) ═════════
+   Timeline: logo wipes in → wave draws → tagline rises → navy curtain lifts
+   off the top while the hero text rises in underneath. */
+.intro { display: none; }
+.has-intro { --intro-delay: 2.25s; }
+.has-intro body { overflow: hidden; }
+.has-intro .intro {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; cursor: pointer;
+  background: radial-gradient(circle at 50% 42%, #173a6b 0%, #0b1b33 62%);
+  animation: introLift 1s cubic-bezier(.76, 0, .24, 1) 1.9s forwards;
+}
+.has-intro .intro::before { /* soft glow that breathes behind the logo */
+  content: ''; position: absolute; width: min(80vw, 620px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgb(30 168 223 / 28%), transparent 65%);
+  animation: introGlow 2.2s ease-out both;
+}
+.intro-inner { position: relative; display: grid; justify-items: center; gap: 1rem; animation: introInnerOut .55s ease-in 1.75s forwards; }
+.intro-logo { width: min(72vw, 380px); height: auto; animation: introLogo 1s cubic-bezier(.22, 1, .36, 1) .15s both; }
+.intro-wave { width: min(56vw, 240px); height: auto; overflow: visible; }
+.intro-wave path { stroke: #1ea8df; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 280; stroke-dashoffset: 280; animation: introWave 1s cubic-bezier(.65, 0, .35, 1) .65s forwards; }
+.intro-tag { margin: 0; color: #b4c6d8; font-size: clamp(1rem, 2.4vw, 1.25rem); letter-spacing: .01em; animation: introTag .7s cubic-bezier(.22, 1, .36, 1) 1.05s both; }
+.intro-tag span { color: #9fdcf5; }
+/* Click / key to skip: lift immediately */
+.has-intro .intro.skip { animation: introLift .6s cubic-bezier(.76, 0, .24, 1) forwards; }
+.intro.skip .intro-inner { animation: introInnerOut .3s ease-in forwards; }
+
+@keyframes introLogo { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: scale(.94); } 40% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes introWave { to { stroke-dashoffset: 0; } }
+@keyframes introTag { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes introGlow { from { opacity: 0; transform: scale(.6); } 60% { opacity: 1; } to { opacity: .85; transform: scale(1); } }
+@keyframes introInnerOut { to { opacity: 0; transform: translateY(-24px) scale(.97); } }
+@keyframes introLift { from { clip-path: inset(0 0 0 0 round 0); } to { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); visibility: hidden; } }

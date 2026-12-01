@@ -21,7 +21,8 @@ Deploy by uploading `dist/` to any static host (Netlify, Vercel, Cloudflare Page
 | Pages (one file per URL) | `src/pages/` |
 | News posts (Markdown) | `src/content/updates/` (copy an existing file to add a post) |
 | Photos (auto-converted to WebP at build) | `src/assets/photos/`, `src/assets/team/` |
-| Logo | `public/brand/logo-dark.svg` (light backgrounds), `logo-light.svg` (original, dark backgrounds) |
+| Logo | `public/brand/logo.svg`, the original file, unmodified. It has white lettering, so the header and footer show it on a navy badge. Do not recolour it. |
+| Tab icon | `public/favicon.svg` is the logo's own emblem (original artwork, cropped) on a navy tile. `favicon-32.png`, `apple-touch-icon.png` and `icon-512.png` are PNG copies of it. |
 | Colours, fonts, buttons, cards | `src/styles/global.css` |
 | Animations, hover effects, colour tones, blobs, marquee | `src/styles/lively.css` (all motion turns off for visitors who ask their device for reduced motion) |
 | Menus, forms, lightbox, counters | `src/scripts/site.ts` |

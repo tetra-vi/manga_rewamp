@@ -7,7 +7,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
 <header class="site-header" data-header>
   <div class="container hdr">
     <a href="/" class="logo" aria-label="Mankatha home">
-      <img src="/brand/logo-dark.svg" alt="Mankatha" width="150" height="29" />
+      <img src="/brand/logo.svg" alt="Mankatha" width="150" height="29" />
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -69,7 +69,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
   .site-header { position: sticky; top: 0; z-index: 50; padding-block: .75rem; transition: background .3s, box-shadow .3s; }
   .site-header.scrolled { background: rgb(228 239 248 / 85%); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
   .hdr { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-  .logo img { width: 150px; height: auto; }
+  /* The logo is used exactly as supplied (white lettering), so it sits on a navy badge. */
+  .logo { display: inline-flex; align-items: center; background: var(--ink); padding: .5rem 1rem .5rem .6rem; border-radius: 999px; box-shadow: 0 6px 18px -8px rgb(11 27 51 / 55%); transition: transform .35s var(--ease); }
+  .logo:hover { transform: translateY(-1px); }
+  .logo img { width: 140px; height: auto; }
   .nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
   .nav-item { position: relative; }
   .nav-link { position: relative; display: inline-flex; align-items: center; gap: .2rem; font: inherit; font-size: .93rem; color: var(--ink-2); background: none; border: 0; padding: .55rem .8rem; border-radius: 999px; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
