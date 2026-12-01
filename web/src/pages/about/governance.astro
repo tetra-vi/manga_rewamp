@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+const bodies = [
+  {
+    n: '01', icon: 'star', title: 'Administrative Steering Committee', tag: 'The guiding force',
+    text: 'The Steering Committee makes sure Mankatha runs with integrity, accountability and long-term vision. It oversees administration and keeps the company’s assets and direction on course.',
+    points: [
+      '<strong>Legal integrity.</strong> Protects the company strictly within Sri Lankan law, as a collective social enterprise of Valvettithurai.',
+      '<strong>Asset protection.</strong> Safeguards everything the company acquires as a long-term collective asset of Valvettithurai.',
+      '<strong>Governance discipline.</strong> Runs administration within private company law while reflecting the community’s goodwill.',
+      '<strong>Future transition.</strong> Leads consultation on transferring land and buildings to community ownership.',
+    ],
+  },
+  {
+    n: '02', icon: 'users', title: 'Executive Committee', tag: '12 Company Promoters',
+    text: 'The operational leadership. Its 12 founding members joined as Company Promoters, together contributed Rs. 1,500,000, and registered as shareholders. That laid the company’s financial and administrative foundation.',
+    points: [
+      'New Executive Members are chosen by the existing 12.',
+      'First preference goes to the 50 registered shareholders, then to Permanent Basic Members.',
+      'Otherwise, an outside candidate may join by a vote of the shareholders, on the Executive Committee’s advice.',
+      'The joining incentive is decided and published every year.',
+    ],
+  },
+  {
+    n: '03', icon: 'briefcase', title: 'Board of Directors', tag: 'Up to 8 Directors',
+    text: 'Directors are chosen on merit for their competence, integrity and commitment. They guide strategy and protect the company’s assets.',
+    points: [
+      'Priority goes to qualified people from Valvettithurai <strong>outside</strong> the shareholder network, to keep governance independent.',
+      'Every Director must support the company’s goals, vision and constitution.',
+      'Directors may come from among the shareholders or from outside.',
+      'Positions may be voluntary or paid.',
+    ],
+    link: ['Interested in serving as a Director?', '/careers'],
+  },
+  {
+    n: '04', icon: 'bank', title: 'Financial management', tag: site.bank,
+    text: 'All income, investment, incentives and operating funds go through one official corporate account, where they are recorded and traceable.',
+    points: [
+      'All money moves only through the official account. No informal transactions.',
+      'At least two authorised people oversee every bank transaction.',
+      'No transaction is made in the company’s name without formal approval.',
+      'Donations and incentives, given or received, go only through official channels.',
+      'Financial information is disclosed to members regularly.',
+    ],
+  },
+];
+---
+<Base title="Governance | How Mankatha is run and held to account" description="Mankatha's Steering Committee, Executive Committee of 12 founding promoters, up to 8 Directors and strict banking rules protect community assets and trust.">
+  <PageHero
+    crumbs={[['About', '/about'], ['Governance']]}
+    eyebrow="Governance" icon="shield"
+    title="Structured"
+    accent="accountability."
+    lead="Three bodies work together within private company law to protect the company’s assets and the community’s trust. Every decision follows the company’s constitution."
+    image="gallery-img2"
+    imageAlt="Members discussing plans on site"
+  />
+
+  <section class="container section">
+    <SectionHead eyebrow="How we're organised" icon="chart" title="Four pillars of" accent="good governance" center />
+    <div class="org reveal" aria-hidden="true">
+      <div class="org-node">Shareholders</div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-node">Steering Committee</div>
+        <div class="org-node">Executive Committee<small>12 Promoters</small></div>
+        <div class="org-node">Board of Directors<small>Up to 8</small></div>
+      </div>
+      <div class="org-line"></div>
+      <div class="org-node org-bank"><Icon name="bank" size={18} /> One corporate account · {site.bank}</div>
+    </div>
+
+    <div class="pillars mt-4">
+      {bodies.map((b) => (
+        <article class="pillar reveal">
+          <div class="pillar-head">
+            <span class="pillar-n">{b.n}</span>
+            <div class="icon-badge"><Icon name={b.icon} /></div>
+          </div>
+          <span class="status status-open">{b.tag}</span>
+          <h3>{b.title}</h3>
+          <p class="muted">{b.text}</p>
+          <ul class="check-list">{b.points.map((p) => <li><span set:html={p} /></li>)}</ul>
+          {b.link && <a href={b.link[1]} class="link-arrow mt-2">{b.link[0]} <Icon name="arrow" /></a>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel docs reveal">
+      <div>
+        <span class="eyebrow"><Icon name="file" /> Documents</span>
+        <h2>See the paperwork <span class="accent">behind it.</span></h2>
+        <p class="muted mt-1">Our company facts, reporting and documents are on the Transparency page, or available on request.</p>
+      </div>
+      <div class="btn-row">
+        <a href="/transparency" class="btn btn-primary">Transparency &amp; reports <Icon name="arrow" class="arrow" /></a>
+        <a href="/about/people" class="btn btn-ghost">Meet the team</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .org { display: grid; justify-items: center; gap: 0; }
+  .org-node { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .8rem 1.4rem; font-weight: 500; display: inline-flex; gap: .5rem; align-items: center; flex-direction: column; text-align: center; line-height: 1.25; }
+  .org-node small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .org-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding-top: 1rem; border-top: 2px solid var(--line); }
+  .org-line { width: 2px; height: 24px; background: var(--line); }
+  .org-bank { flex-direction: row; background: var(--green-soft); border-color: transparent; color: var(--green-2); }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pillar { background: var(--surface); border-radius: var(--radius-lg); padding: clamp(1.75rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  .pillar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .pillar-head .icon-badge { margin: 0; }
+  .pillar-n { font-size: 3rem; letter-spacing: -.04em; color: var(--line); line-height: 1; }
+  .pillar h3 { font-size: 1.6rem; margin: 1rem 0 .75rem; }
+  .pillar .check-list { margin-top: 1.25rem; font-size: .95rem; }
+  .docs { padding: clamp(1.75rem, 4vw, 3.5rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .docs h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+  @media (max-width: 960px) { .pillars { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; title: string; accent?: string; lead?: string; center?: boolean; icon?: string; as?: 'h2' | 'h3' }
+const { eyebrow, title, accent, lead, center = false, icon = 'leaf', as: Tag = 'h2' } = Astro.props;
+---
+<div class:list={['sh reveal', { center }]}>
+  {eyebrow && <span class="eyebrow"><Icon name={icon} /> {eyebrow}</span>}
+  <Tag>{title}{accent && <> <span class="accent">{accent}</span></>}</Tag>
+  {lead && <p class="lead mt-1">{lead}</p>}
+  <slot />
+</div>
+<style>
+  .sh { max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .sh.center { margin-inline: auto; }
+  .sh.center .lead { margin-inline: auto; }
+</style>

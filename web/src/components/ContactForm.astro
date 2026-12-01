@@ -1,0 +1,24 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { endpoints } from '../data/site';
+interface Props { preset?: string; subjectLabel?: string; submit?: string; showInterest?: boolean }
+const { preset = 'General question', submit = 'Send message', showInterest = true } = Astro.props;
+const options = ['Becoming a shareholder', 'Partnership', 'Volunteering', 'Careers', 'Governance documents', 'General question'];
+---
+<FormShell endpoint={endpoints.contact} kind="contact" submit={submit} successTitle="Message sent" successText="Thank you for getting in touch. We'll get back to you soon.">
+  {showInterest ? (
+    <fieldset>
+      <legend>I'm interested in…</legend>
+      <div class="pills">
+        {options.map((o) => <label class="pill"><input type="radio" name="Interest" value={o} checked={o === preset} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+  ) : <input type="hidden" name="Interest" value={preset} />}
+  <Field name="Name" label="Your name" required autocomplete="name" />
+  <Field name="Email" label="Email" type="email" required autocomplete="email" />
+  <Field name="PhoneNumber" label="Phone / WhatsApp" type="tel" autocomplete="tel" />
+  <Field name="Country" label="Country" autocomplete="country-name" />
+  <Field name="Subject" label="Subject" full />
+  <Field name="Message" label="Message" textarea required maxlength={1000} />
+</FormShell>

@@ -1,0 +1,412 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import { photo, portrait } from '../lib/img';
+import { site, gallery } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('updates')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const floaters = [
+  { img: 'farming11', title: 'Cultivation', text: '450+ fruit trees growing', href: '/farm/cultivation', status: ['Operating', 'operating'] },
+  { img: 'farming7', title: 'Poultry', text: 'Sheds ready for 2,000 birds', href: '/farm/poultry', status: ['Prepared', 'prepared'] },
+  { img: 'farming5', title: 'Coast & community', text: 'Rooted in Valvettithurai', href: '/about/heritage', status: null },
+];
+const stats = [
+  { v: '5', u: 'acres', l: 'Land secured' },
+  { v: '450+', l: 'Fruit trees planted' },
+  { v: '1,000', l: 'Community shares' },
+  { v: '2024', l: 'Company registered', static: true },
+];
+const mission = [
+  { img: 'farming10', icon: 'sprout', title: 'Land & cultivation', text: 'Five acres brought back to life with trees, crops and water.', href: '/farm' },
+  { img: 'gallery-img6', icon: 'users', title: 'Shared ownership', text: '50 owners, 20 shares each, one person, one vote.', href: '/about/model' },
+  { img: 'farming6', icon: 'heart', title: 'Community development', text: 'Profits support registered NGOs serving Valvai.', href: '/about' },
+];
+const initiatives = [
+  { img: 'farming1', tag: 'Operating', title: 'Trees today, income tomorrow', text: 'Fruit trees, coconut, teak, areca nut and banana across the site.', href: '/farm/cultivation' },
+  { img: 'farming9', tag: 'Prepared', title: 'Free-range poultry, ready to grow', text: 'Two sheds and grazing fences for 1,000–2,000 birds.', href: '/farm/poultry' },
+  { img: 'farming8', tag: 'Open to partners', title: 'New ventures waiting to start', text: 'Livestock, feed, coconut and sesame oil, ready for partners.', href: '/farm/opportunities' },
+  { img: 'gallery-img5', tag: 'Community', title: 'Built by the people of Valvai', text: 'Local residents and the diaspora, planning together.', href: '/about/people' },
+];
+const journey = [
+  ['2024', 'Company registered', 'MANKATHA PVT LTD registered on 19 May 2024 by local and diaspora members.'],
+  ['02', 'Land acquired', 'Five acres secured near the coast, held in the company’s name.'],
+  ['03', 'Infrastructure built', 'Fencing, water, electricity, an office and staff quarters.'],
+  ['04', 'Trees planted', '450+ fruit trees, with coconut, teak, areca nut and banana.'],
+  ['05', 'Pilot farming', 'A free-range poultry pilot and a small model farm.'],
+];
+const ways = [
+  { icon: 'chart', title: 'Become a shareholder', text: 'Own up to 20 shares at Rs. 5,000 each. Applications 1 Jan – 31 Mar.', href: '/participate/shareholders' },
+  { icon: 'briefcase', title: 'Partner with us', text: 'Joint ventures, asset-backed investment, products or services.', href: '/participate/partners' },
+  { icon: 'hand', title: 'Volunteer', text: 'Give time or skills, on the farm or from abroad.', href: '/volunteer' },
+  { icon: 'heart', title: 'Support the mission', text: 'Pledge a contribution, paid only into our official account.', href: '/support' },
+];
+const strip = gallery.filter((g) => ['farming11', 'farming5', 'gallery-img6', 'farming7', 'fishing3', 'farming12'].includes(g.img));
+---
+<Base
+  title="Mankatha | Community-owned farm in Valvettithurai"
+  description="Mankatha brings Valvettithurai residents and the diaspora together to build land, farms and lasting income for Valvai. Registered in Sri Lanka, 2024."
+>
+  <!-- HERO -->
+  <section class="container">
+    <div class="hero panel has-blobs">
+      <div class="blobs" aria-hidden="true">
+        <span class="blob b-lime" style="--s:420px;left:-120px;top:-140px;--t:16s"></span>
+        <span class="blob b-sun" style="--s:280px;left:14%;bottom:-170px;--t:21s"></span>
+        <span class="blob b-sky" style="--s:260px;left:8%;top:55%;--t:19s"></span>
+      </div>
+      <div class="hero-text enter">
+        <span class="eyebrow"><Icon name="leaf" /> Valvettithurai · Sri Lanka</span>
+        <h1>A shared future,<br /><span class="accent">taking root.</span></h1>
+        <p class="lead mt-2">Mankatha turns the goodwill of Valvai people at home and abroad into land, livelihoods and lasting community wealth.</p>
+        <div class="hero-join mt-2">
+          <a href="/participate" class="btn btn-primary">How to participate <Icon name="arrow" class="arrow" /></a>
+          <a href="/farm" class="btn btn-ghost">See the farm</a>
+        </div>
+        <div class="avatars mt-2">
+          {['about-man', 'about-man4', 'about-man1'].map((p) => <Image src={portrait(p)} alt="" width={80} height={80} />)}
+          <span><Icon name="leaf" size={14} /> Started by local &amp; diaspora<br />members of Valvai</span>
+        </div>
+        <div class="stats mt-3">
+          {stats.map((s) => (
+            <div class="stat">
+              <div class="stat-value">{s.static ? s.v : <span data-count>{s.v}</span>}{s.u && <small> {s.u}</small>}</div>
+              <div class="stat-label">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <Image class="kenburns enter-img" src={photo('farming10')} alt="Aerial view of green farmland at sunset" widths={[700, 1100, 1600]} sizes="(max-width: 960px) 100vw, 55vw" loading="eager" fetchpriority="high" />
+        <button class="play" data-video={site.youtubeId} aria-label="Watch our story (video)">
+          <span class="play-btn pulse-ring"><Icon name="play" size={18} /></span><span>Watch our story</span>
+        </button>
+        <div class="floaters">
+          {floaters.map((f, i) => (
+            <a href={f.href} class="floater float" style={`--fd:${i * -2}s`}>
+              <Image src={photo(f.img)} alt="" width={120} height={120} />
+              <span>
+                {f.status && <span class={`status status-${f.status[1]}`}>{f.status[0]}</span>}
+                <strong>{f.title}</strong>
+                <small>{f.text}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="container section-tight">
+    <div class="panel-soft mission">
+      <div class="mission-text reveal">
+        <span class="eyebrow"><Icon name="leaf" /> Who we are</span>
+        <h2>One company, <span class="accent">owned</span> by the community it serves.</h2>
+        <p class="muted mt-2">Mankatha is a private limited company set up by local residents and the Valvai diaspora. We pool our investment into land and productive industries in Valvettithurai, and share the results through dividends, reinvestment and community development.</p>
+        <div class="btn-row mt-2">
+          <a href="/about" class="btn btn-primary">About Mankatha <Icon name="arrow" class="arrow" /></a>
+          <a href="/about/model" class="btn btn-ghost">How it works</a>
+        </div>
+      </div>
+      <div class="mission-cards">
+        {mission.map((m, i) => (
+          <a href={m.href} class="img-card reveal" data-tilt="5" style={`--d:${i * 0.1}s`}>
+            <Image src={photo(m.img)} alt="" widths={[400, 700]} sizes="(max-width: 960px) 80vw, 22vw" />
+            <div class="icon-badge"><Icon name={m.icon} /></div>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="container">
+    <div class="trust panel-dark reveal">
+      <span class="trust-label"><Icon name="shield" /> Built on trust</span>
+      <span><Icon name="file" /> Reg. No. {site.regNo}</span>
+      <span><Icon name="scale" /> Companies Act of Sri Lanka</span>
+      <span><Icon name="bank" /> {site.bank}</span>
+      <span><Icon name="vote" /> One person, one vote</span>
+      <span><Icon name="shield" /> Two-signature banking</span>
+    </div>
+  </section>
+
+  <!-- INITIATIVES -->
+  <section class="container section" data-carousel>
+    <div class="init-head">
+      <div class="reveal">
+        <span class="eyebrow"><Icon name="sprout" /> On the land</span>
+        <h2>Real work. Real impact.<br /><span class="accent">A better Valvai.</span></h2>
+      </div>
+      <div class="init-side reveal">
+        <p class="muted">We label every activity honestly: what's running today, what's ready to start, and what we're still exploring.</p>
+        <div class="btn-row">
+          <a href="/farm" class="link-arrow">Explore the farm <Icon name="arrow" /></a>
+          <span class="car-btns">
+            <button class="car-btn" data-car-prev aria-label="Previous"><Icon name="arrow-left" size={18} /></button>
+            <button class="car-btn" data-car-next aria-label="Next"><Icon name="arrow" size={18} /></button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="init-row">
+      <div class="init-track" data-track>
+        {initiatives.map((c) => (
+          <a href={c.href} class="photo-card">
+            <div class="ph" data-tilt="6"><Image src={photo(c.img)} alt="" widths={[400, 700]} sizes="(max-width: 620px) 80vw, 300px" /><span class="tag">{c.tag}</span></div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <aside class="informed reveal-zoom">
+        <h3>Stay inspired.<br />Stay informed.</h3>
+        <p>Get news from the farm, shareholder announcements and ways to help, straight to WhatsApp.</p>
+        <a href={site.whatsapp} class="btn btn-dark" target="_blank" rel="noopener"><Icon name="whatsapp" /> Message us</a>
+        <div class="avatars-sm">
+          {['about-man2', 'about-man5', 'about-man3'].map((p) => <Image src={portrait(p)} alt="" width={64} height={64} />)}
+          <span>Join our growing community</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="container section-tight" id="journey">
+    <div class="panel journey has-blobs">
+      <div class="blobs" aria-hidden="true"><span class="blob b-sky" style="--s:320px;right:-100px;top:-120px;--t:22s"></span></div>
+      <SectionHead eyebrow="From discussion to action" title="From an idea to the ground in" accent="five steps." />
+      <ol class="steps">
+        {journey.map(([n, t, d], i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <span class="step-n">{n}</span>
+            <h3>{t}</h3>
+            <p class="muted">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/about/journey" class="link-arrow mt-2">Read the full journey <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- PROFITS -->
+  <section class="container section">
+    <div class="split split-5-7 panel-sun profits">
+      <SectionHead eyebrow="Shared returns" icon="coins" title="Every rupee has" accent="three jobs." lead="Profits are balanced between the people who invest, the company's future, and the wider community.">
+        <a href="/about/model" class="btn btn-ghost mt-2">How our model works <Icon name="arrow" class="arrow" /></a>
+      </SectionHead>
+      <div class="grid g3">
+        {[
+          ['coins', 'Dividends', 'Shared with shareholders in proportion to their investment.'],
+          ['repeat', 'Reinvestment', 'Put back into new land and new industries.'],
+          ['heart', 'Social contribution', 'Support for registered NGOs doing development work in Valvettithurai.'],
+        ].map(([ic, t, d], i) => (
+          <div class="card reveal" style={`--d:${i * 0.1}s`}>
+            <div class="icon-badge"><Icon name={ic} /></div>
+            <h3>{t}</h3>
+            <p class="muted">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WAYS -->
+  <section class="container section-tight has-blobs" id="participate">
+    <div class="blobs" aria-hidden="true">
+      <span class="blob b-berry" style="--s:300px;left:-60px;top:20%;--t:20s" data-parallax="0.1"></span>
+      <span class="blob b-lime" style="--s:340px;right:-40px;bottom:-40px;--t:17s" data-parallax="0.18"></span>
+    </div>
+    <SectionHead eyebrow="Participate" icon="users" title="There's a place for" accent="everyone." center />
+    <div class="grid g4">
+      {ways.map((w, i) => (
+        <a href={w.href} class="card card-link way reveal" style={`--d:${i * 0.08}s`}>
+          <div class="icon-badge"><Icon name={w.icon} /></div>
+          <h3>{w.title}</h3>
+          <p class="muted">{w.text}</p>
+          <span class="link-arrow">Find out more <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  {posts.length > 0 && (
+    <section class="container section">
+      <div class="row-head">
+        <SectionHead eyebrow="News from the farm" title="Latest" accent="updates" />
+        <a href="/updates" class="btn btn-ghost">All updates <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="grid g3">
+        {posts.map((p) => (
+          <a href={`/updates/${p.id}`} class="photo-card reveal">
+            <div class="ph"><Image src={photo(p.data.cover)} alt="" widths={[400, 700]} sizes="(max-width: 620px) 90vw, 33vw" /><span class="tag">{p.data.category}</span></div>
+            <p class="post-date">{fmt(p.data.date)}</p>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- GALLERY STRIP -->
+  <section class="container section-tight">
+    <div class="row-head">
+      <SectionHead eyebrow="From the ground" icon="camera" title="Farming the land," accent="living by the sea." />
+      <a href="/gallery" class="btn btn-ghost">View the gallery <Icon name="arrow" class="arrow" /></a>
+    </div>
+    <GalleryGrid items={strip} group="home" cols={4} />
+  </section>
+
+  <!-- ACCOUNTABILITY -->
+  <section class="container section-tight">
+    <div class="panel-sky acc">
+      <SectionHead eyebrow="Transparency" icon="shield" title="You should know exactly" accent="how we're run." />
+      <div class="grid g4">
+        {[
+          ['file', 'Registered company', `${site.legalName} · Reg. No. ${site.regNo}`],
+          ['bank', 'One official bank account', `${site.bank}. Every transaction is traceable.`],
+          ['users', 'Two signatures', 'At least two authorised people oversee every transaction.'],
+          ['chart', 'Regular reporting', 'AGM, accounts and progress updates for members.'],
+        ].map(([ic, t, d], i) => (
+          <div class="acc-item reveal" style={`--d:${i * 0.08}s`}>
+            <Icon name={ic} />
+            <h4>{t}</h4>
+            <p class="muted">{d}</p>
+          </div>
+        ))}
+      </div>
+      <a href="/transparency" class="link-arrow mt-2">Transparency &amp; reports <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; min-height: min(720px, 86vh); }
+  .hero-text { padding: clamp(2rem, 4.5vw, 4rem); align-self: center; position: relative; z-index: 2; }
+  .hero h1 { font-size: clamp(2.6rem, 4.8vw, 4.4rem); }
+  .stat-value { white-space: nowrap; }
+  .hero-join { display: inline-flex; flex-wrap: wrap; gap: .5rem; padding: .4rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+  .avatars { display: flex; align-items: center; font-size: .82rem; color: var(--ink-2); line-height: 1.35; }
+  .avatars :global(img) { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); margin-right: -10px; }
+  .avatars span { margin-left: 1.25rem; display: inline-flex; gap: .4rem; align-items: flex-start; }
+  .avatars span :global(svg) { color: var(--green); margin-top: .15rem; flex-shrink: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+  .stat-value small { font-size: .55em; color: var(--muted); }
+  .hero-img { position: relative; min-height: 520px; overflow: hidden; }
+  .hero-text :global(.stats) { position: relative; }
+  .play-btn.pulse-ring { color: #fff; }
+  .play-btn.pulse-ring :global(svg) { color: var(--ink); }
+  .hero-img > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-img::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, var(--surface), rgb(255 255 255 / 0%)); z-index: 1; }
+  .play { white-space: nowrap; position: absolute; left: 22%; top: 50%; translate: 0 -50%; z-index: 2; display: inline-flex; align-items: center; gap: .75rem; background: none; border: 0; color: #fff; font: inherit; font-size: .95rem; cursor: pointer; text-shadow: 0 1px 8px rgb(0 0 0 / 40%); }
+  .play-btn { width: 58px; height: 58px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgb(255 255 255 / 25%); transition: box-shadow .4s var(--ease); }
+  .play:hover .play-btn { box-shadow: 0 0 0 16px rgb(255 255 255 / 22%); }
+  .floaters { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; z-index: 2; display: grid; gap: .9rem; }
+  .floater { display: flex; gap: .75rem; align-items: center; width: 250px; padding: .55rem; padding-right: 1rem; background: rgb(255 255 255 / 88%); backdrop-filter: blur(10px); border-radius: 18px; text-decoration: none; box-shadow: var(--shadow); transition: transform .35s var(--ease); }
+  .floater:nth-child(2) { margin-left: -1.5rem; }
+  .floater:hover { transform: translateX(-6px) scale(1.03); box-shadow: var(--shadow-lg); }
+  .floater .status { font-size: .65rem; padding: .15rem .5rem; margin-bottom: .2rem; }
+  .floater :global(img) { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; }
+  .floater strong { display: block; font-size: .9rem; font-weight: 500; }
+  .floater small { font-size: .78rem; color: var(--muted); line-height: 1.3; display: block; }
+
+  /* Mission */
+  .mission { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .mission-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .mission-cards .img-card { min-height: 380px; }
+
+  /* Trust: dark highlight strip with coloured icon badges */
+  .trust { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; font-size: .84rem; margin-top: 1rem; color: #e6ece4; }
+  .trust > span:not(.trust-label) { --c: var(--leaf); display: inline-flex; align-items: center; gap: .6rem; padding: .25rem .75rem .25rem .25rem; white-space: nowrap; border-radius: 999px; background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 10%); transition: background .3s, border-color .3s, transform .35s var(--ease); }
+  .trust > span:not(.trust-label) :global(svg) { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: var(--c); color: #fff; flex-shrink: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+  .trust > span:nth-child(3) { --c: var(--sun); }
+  .trust > span:nth-child(4) { --c: var(--sky); }
+  .trust > span:nth-child(5) { --c: var(--berry); }
+  .trust > span:nth-child(6) { --c: var(--clay); }
+  .trust > span:not(.trust-label):hover { background: rgb(255 255 255 / 12%); border-color: var(--c); transform: translateY(-3px); }
+  .trust > span:not(.trust-label):hover :global(svg) { transform: rotate(-14deg) scale(1.12); }
+  .trust-label { display: inline-flex; align-items: center; gap: .45rem; background: var(--lime); color: var(--ink); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: .55rem .95rem; border-radius: 999px; }
+  .trust-label :global(svg) { width: 16px; height: 16px; }
+  @media (max-width: 620px) { .trust { justify-content: flex-start; } }
+  .profits { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .profits .card { background: rgb(255 255 255 / 78%); border-color: transparent; }
+
+  /* Initiatives */
+  .init-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+  .init-side .btn-row { justify-content: space-between; }
+  .car-btns { display: inline-flex; gap: .5rem; }
+  .car-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .car-btn:hover { background: var(--ink); color: #fff; }
+  .init-row { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+  .init-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2.5rem) / 3); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .init-track::-webkit-scrollbar { display: none; }
+  .init-track > * { scroll-snap-align: start; }
+  .informed { background: var(--lime); border-radius: var(--radius); padding: 1.75rem; }
+  .informed h3 { margin-bottom: .75rem; }
+  .informed p { font-size: .92rem; color: var(--ink-2); }
+  .avatars-sm { display: flex; align-items: center; margin-top: 1.25rem; font-size: .78rem; }
+  .avatars-sm :global(img) { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lime); margin-right: -8px; }
+  .avatars-sm span { margin-left: 1rem; }
+
+  /* Journey */
+  .journey { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: s; }
+  .steps li { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--line); }
+  .steps li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 4px var(--tone-soft); transition: transform .4s var(--ease); }
+  .steps li:hover::before { transform: scale(1.5); }
+  .journey .steps li:hover { box-shadow: none; border-color: var(--tone); }
+  .step-n { font-size: 2.2rem; color: var(--tone); letter-spacing: -.03em; display: block; margin-bottom: .5rem; }
+  .steps h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+  .steps p { font-size: .9rem; }
+
+  .way { display: flex; flex-direction: column; }
+  .way .link-arrow { margin-top: auto; }
+  .row-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+  .row-head :global(.sh) { margin-bottom: 2rem; }
+  .row-head > .btn { margin-bottom: 2rem; }
+  .post-date { font-size: .8rem; color: var(--muted); margin: 1rem 0 0 !important; }
+  .photo-card .post-date + h3 { margin-top: .35rem; }
+
+  .acc { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .acc-item :global(svg) { width: 28px; height: 28px; color: var(--tone); margin-bottom: .9rem; transition: transform .45s var(--ease); }
+  .acc-item:hover :global(svg) { transform: translateY(-4px) rotate(-10deg) scale(1.15); }
+  .acc-item h4 { margin-bottom: .4rem; }
+  .acc-item p { font-size: .9rem; }
+
+  @media (max-width: 1100px) {
+    .floaters { display: none; }
+    .play { left: 50%; translate: -50% -50%; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-img { min-height: 320px; order: -1; }
+    .hero-img::before { inset: auto 0 0 0; width: 100%; height: 40%; background: linear-gradient(0deg, var(--surface), rgb(255 255 255 / 0%)); }
+    .mission { grid-template-columns: 1fr; }
+    .init-head { grid-template-columns: 1fr; }
+    .init-row { grid-template-columns: 1fr; }
+    .init-track { grid-auto-columns: 46%; }
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps li { padding: 0 0 0 1.5rem; border-top: 0; border-left: 2px solid var(--line); }
+    .steps li::before { top: .4rem; left: -7px; }
+  }
+  @media (max-width: 620px) {
+    .mission-cards { grid-template-columns: 1fr; }
+    .mission-cards .img-card { min-height: 280px; }
+    .init-track { grid-auto-columns: 82%; }
+    .hero-join { border-radius: var(--radius); }
+  }
+</style>

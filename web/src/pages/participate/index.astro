@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+
+const routes = [
+  { icon: 'chart', t: 'Shareholder', who: 'Sri Lankan, dual and foreign citizens', give: 'Up to 20 shares at Rs. 5,000 each', get: 'Dividends, an equal vote, part-ownership of the company’s assets', when: 'Requests confirmed 1 Jan – 31 Mar', href: '/participate/shareholders' },
+  { icon: 'star', t: 'Permanent Basic Member', who: 'Valvai residents and diaspora', give: 'At least Rs. 5,000', get: 'Permanent recognition, and priority for Executive Committee places', when: 'Joined on or before 31 Dec 2025', href: '/participate/membership' },
+  { icon: 'shield', t: 'Asset Back Guarantee investor', who: 'Investors', give: 'Capital for land and industries', get: 'A place in the structured shareholding model', when: 'Any time', href: '/participate/partners' },
+  { icon: 'briefcase', t: 'Joint Venture partner', who: 'Businesses and operators', give: 'Running a venture with us', get: 'A share of that venture’s results', when: 'Any time', href: '/participate/partners' },
+  { icon: 'factory', t: 'Products & Service Delivery partner', who: 'Suppliers and specialists', give: 'Products, services or expertise', get: 'A long-term working relationship', when: 'Any time', href: '/participate/partners' },
+  { icon: 'hand', t: 'Volunteer', who: 'Anyone', give: 'Time and skills', get: 'Experience, connection and impact', when: 'Any time', href: '/volunteer' },
+];
+---
+<Base title="How to participate | Mankatha" description="Become a Mankatha shareholder, member or partner. Compare every way to take part in building Valvettithurai's community company.">
+  <PageHero
+    crumbs={[['Participate']]}
+    eyebrow="Participate" icon="users"
+    title="Everyone has"
+    accent="a place here."
+    lead="Our members aren’t spectators. They are active participants in a transparent, structured company. Find the way of taking part that suits you."
+    image="gallery-img5"
+    imageAlt="Members of the community meeting together"
+  >
+    <div class="window mt-2">
+      <Icon name="calendar" size={22} />
+      <span><strong>1 January – 31 March</strong><br />New shareholder requests are confirmed in this window each year.</span>
+    </div>
+  </PageHero>
+
+  <section class="container section">
+    <SectionHead eyebrow="Compare the options" icon="scale" title="Find your" accent="way in" center />
+    <div class="routes">
+      {routes.map((r, i) => (
+        <a href={r.href} class="route card-link reveal" style={`--d:${(i % 3) * 0.08}s`}>
+          <div class="route-head">
+            <div class="icon-badge"><Icon name={r.icon} /></div>
+            <h3>{r.t}</h3>
+          </div>
+          <dl>
+            <div><dt>Who it’s for</dt><dd>{r.who}</dd></div>
+            <div><dt>What you contribute</dt><dd>{r.give}</dd></div>
+            <div><dt>What you get</dt><dd>{r.get}</dd></div>
+            <div><dt>When</dt><dd>{r.when}</dd></div>
+          </dl>
+          <span class="link-arrow">Find out more <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel unsure reveal">
+      <div>
+        <h2>Not sure <span class="accent">yet?</span></h2>
+        <p class="muted mt-1">Tell us a little about yourself and we’ll help you find the right fit.</p>
+      </div>
+      <div class="btn-row">
+        <a href="/contact" class="btn btn-primary">Ask us <Icon name="arrow" class="arrow" /></a>
+        <a href="/support" class="btn btn-ghost">Support the mission</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .window { display: inline-flex; gap: .9rem; align-items: center; background: var(--lime); padding: 1rem 1.25rem; border-radius: var(--radius); font-size: .92rem; line-height: 1.4; }
+  .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .route { background: var(--surface); border-radius: var(--radius); padding: 1.75rem; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .route-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; }
+  .route-head .icon-badge { margin: 0; }
+  .route-head h3 { font-size: 1.25rem; }
+  dl { margin: 0 0 1.25rem; display: grid; gap: .8rem; }
+  dt { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: .15rem 0 0; font-size: .95rem; }
+  .route .link-arrow { margin-top: auto; }
+  .unsure { padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .unsure h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  @media (max-width: 960px) { .routes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .routes { grid-template-columns: 1fr; } }
+</style>

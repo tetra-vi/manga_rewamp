@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { photo } from '../lib/img';
+const ways = [
+  { img: 'volun-img', icon: 'hand', t: 'Volunteer', d: 'Give your time or skills, on the farm, online or in the community. Flexible, and welcome from anywhere.', href: '/volunteer', cta: 'Volunteer' },
+  { img: 'career-img', icon: 'briefcase', t: 'Careers', d: 'Work that matters at home. Send an open application, or put yourself forward as a Director.', href: '/careers', cta: 'Careers' },
+  { img: 'hero-imgb1', icon: 'heart', t: 'Support', d: 'Pledge a contribution towards community assets and development, paid only into our official account.', href: '/support', cta: 'Support' },
+];
+---
+<Base title="Get involved | Volunteer, work or support Mankatha" description="Volunteer your time, build a career or pledge support. Every hand helps Valvettithurai grow." ogImage="volun-img">
+  <PageHero
+    crumbs={[['Get involved']]}
+    eyebrow="Get involved" icon="hand"
+    title="Every hand helps"
+    accent="Valvai grow."
+    lead="Whether you live in Valvettithurai or on the other side of the world, there’s a way to be part of what we’re building."
+    image="volun-img"
+    imageAlt="Many hands joined together"
+  />
+
+  <section class="container section">
+    <div class="ways">
+      {ways.map((w, i) => (
+        <a href={w.href} class="img-card reveal" style={`--d:${i * 0.1}s`}>
+          <Image src={photo(w.img)} alt="" widths={[500, 800]} sizes="(max-width: 960px) 90vw, 33vw" />
+          <div class="icon-badge"><Icon name={w.icon} /></div>
+          <h3>{w.t}</h3>
+          <p>{w.d}</p>
+          <span class="go">{w.cta} <Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel invest reveal">
+      <div>
+        <h2>Want to <span class="accent">invest?</span></h2>
+        <p class="muted mt-1">Shareholding and partnerships are covered on our Participate page.</p>
+      </div>
+      <a href="/participate" class="btn btn-primary">How to participate <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .ways .img-card { min-height: 480px; }
+  .ways .img-card h3 { font-size: 1.8rem; }
+  .go { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; background: var(--lime); color: var(--ink); padding: .6rem 1rem; border-radius: 999px; font-size: .9rem; width: fit-content; }
+  .invest { padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .invest h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  @media (max-width: 960px) { .ways { grid-template-columns: 1fr; } .ways .img-card { min-height: 360px; } }
+</style>

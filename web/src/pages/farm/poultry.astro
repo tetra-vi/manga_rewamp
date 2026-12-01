@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SubPage from '../../components/SubPage.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="Poultry | Free-range sheds ready for 2,000 birds | Mankatha" description="After a 50-chick pilot, Mankatha has built two sheds and protected grazing in Valvettithurai with capacity for 1,000–2,000 free-range chickens." ogImage="farming7">
+  <PageHero
+    crumbs={[['The Farm', '/farm'], ['Poultry']]}
+    eyebrow="The Farm · Poultry" icon="egg"
+    status={{ label: 'Prepared', kind: 'prepared' }}
+    title="Ready for"
+    accent="free-range poultry."
+    lead="We tested free-range poultry on a small scale, then built the facilities to grow it. The sheds are ready. The next step is full operation."
+    image="farming7"
+    imageAlt="Free-range hens"
+  />
+  <SubPage
+    facts={[
+      { icon: 'egg', label: 'Pilot with 50 chicks', text: 'A free-range trial to learn what works on our land.' },
+      { icon: 'home', label: 'Two sheds', text: '60 × 20 ft and 60 × 15 ft, built for the job.' },
+      { icon: 'users', label: '1,000–2,000 birds', text: 'Capacity once fully operating.' },
+      { icon: 'fence', label: 'Protected grazing', text: 'Fenced areas so birds can roam safely, with water and power connected.' },
+    ]}
+    photos={[{ img: 'farming9', alt: 'Hands gathering fresh eggs' }, { img: 'farming7', alt: 'Free-range hens' }, { img: 'farming8', alt: 'Livestock shed' }]}
+  >
+    <span class="eyebrow"><Icon name="egg" /> The facilities</span>
+    <h2>Built, fenced <span class="accent">and ready.</span></h2>
+    <p>We started with a free-range pilot of 50 chicks to learn what works on our land. Building on that, we developed the scaling phase of the site: two purpose-built sheds and protected grazing fences, with capacity for 1,000–2,000 chickens.</p>
+    <p>The facilities are fully prepared. We can start a free-range poultry farm, and a broiler farm alongside it, as soon as we have the right investment or operating partner.</p>
+    <div class="btn-row mt-2">
+      <a href="/participate/partners" class="btn btn-primary">Partner on poultry <Icon name="arrow" class="arrow" /></a>
+      <a href="/farm/opportunities" class="btn btn-ghost">All opportunities</a>
+    </div>
+  </SubPage>
+</Base>

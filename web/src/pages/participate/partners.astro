@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const types = [
+  { code: 'ABG', icon: 'shield', t: 'Asset Back Guarantee Investor', d: 'Put capital into land and profit-generating industries within our structured shareholding model. Your investment is backed by real, registered assets.' },
+  { code: 'JVP', icon: 'briefcase', t: 'Joint Venture Partner', d: 'Run a profit-generating venture with us, such as poultry, livestock, feed or oil production, sharing the operation and the risk.' },
+  { code: 'PSD', icon: 'factory', t: 'Products & Service Delivery Partner', d: 'Supply products, services or specialist skills that support our farming, building and production work.' },
+];
+---
+<Base title="Partner with Mankatha | Investment & joint ventures" description="Work with Mankatha as an Asset Back Guarantee investor, Joint Venture partner or Products & Service Delivery partner on our Valvettithurai site.">
+  <PageHero
+    crumbs={[['Participate', '/participate'], ['Partners']]}
+    eyebrow="Participate · Partners" icon="briefcase"
+    title="Build something"
+    accent="with us."
+    lead="We have the land, the infrastructure and the community. We’re looking for partners who bring capital, operations or expertise."
+    image="gallery-img4"
+    imageAlt="Members gathered outdoors on the site"
+  >
+    <div class="btn-row mt-2"><a href="#partner-form" class="btn btn-primary">Start a conversation <Icon name="arrow" class="arrow" /></a></div>
+  </PageHero>
+
+  <section class="container section">
+    <SectionHead eyebrow="Three ways to partner" icon="users" title="Choose the partnership" accent="that fits" center />
+    <div class="grid g3">
+      {types.map((p, i) => (
+        <article class="ptype reveal" style={`--d:${i * 0.1}s`}>
+          <div class="ptype-head"><span class="code">{p.code}</span><div class="icon-badge"><Icon name={p.icon} /></div></div>
+          <h3>{p.t}</h3>
+          <p class="muted">{p.d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="ready panel reveal">
+      <div>
+        <h3>What’s ready for partners</h3>
+        <p class="muted">Free-range poultry · broiler farm · pig farm · feed production · modern agriculture · bulk coconut procurement · coconut and sesame oil.</p>
+      </div>
+      <a href="/farm/opportunities" class="btn btn-ghost">See all opportunities <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="container section" id="partner-form">
+    <div class="split split-5-7 split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="How we work" icon="shield" title="Clear terms," accent="clean money." />
+        <ul class="check-list">
+          <li><span>Every agreement is made formally in the company’s name, with approval.</span></li>
+          <li><span>All money goes through our official corporate bank account.</span></li>
+          <li><span>Partners get clear reporting on the shared venture.</span></li>
+        </ul>
+      </div>
+      <div class="panel form-panel reveal">
+        <h2 class="form-title">Start a conversation</h2>
+        <p class="muted">Tell us what you’d like to build and we’ll arrange a call.</p>
+        <ContactForm preset="Partnership" showInterest={false} submit="Send partnership enquiry" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ptype { background: var(--surface); border-radius: var(--radius-lg); padding: 2rem; border: 1px solid var(--line); }
+  .ptype-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .ptype-head .icon-badge { margin: 0; }
+  .code { font-size: 2.6rem; letter-spacing: -.03em; color: var(--green); line-height: 1; }
+  .ptype h3 { margin-bottom: .6rem; }
+  .ready { padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .ready p { margin: .4rem 0 0; max-width: 70ch; }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  .form-title { font-size: 2rem; margin-bottom: .5rem; }
+</style>

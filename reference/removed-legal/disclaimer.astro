@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Disclaimer" description="Important information about investment risk, shareholding and charity status at MANKATHA PVT LTD." updated="1 December 2026">
+  <h2>Not an offer of shares</h2>
+  <p>Information on this website about Mankatha’s share structure, shareholding and partnerships is general information only. It is not a prospectus, an offer of securities or a solicitation to invest. Shares are issued only under the company’s Articles of Association, after a formal application and approval process.</p>
+
+  <h2>Investment involves risk</h2>
+  <p>Like any business, Mankatha’s farming and production activities carry risk, including weather, disease, market prices and operating costs. The value of an investment may go down as well as up. Dividends are not guaranteed, and past progress is not a promise of future results. Please seek independent financial and legal advice before investing.</p>
+
+  <h2>Not a registered charity</h2>
+  <p>{site.legalName} is a private limited company registered under the Companies Act of Sri Lanka ({site.regNo}). It is not a registered charity. Contributions and pledges are not charitable donations and may not be tax-deductible. A contribution or pledge does not give you shares or ownership in the company unless it is formally agreed as a share purchase.</p>
+
+  <h2>Heritage content</h2>
+  <p>The history of Mankatha and Varunakulathan on this site is shared as cultural heritage. It is not a claim of legal, family or historical connection by the modern company, which was founded in 2024.</p>
+
+  <h2>Figures and plans</h2>
+  <p>Figures such as land value, tree numbers, shed capacity and planned ventures are approximate and given in good faith at the time of writing. Plans described as “prepared”, “under discussion” or “open to partners” may change or may not go ahead.</p>
+
+  <h2>Payment safety</h2>
+  <p>Mankatha accepts money only into its official corporate account at {site.bank}. Mankatha is not responsible for any payment made to a personal account or to anyone claiming to act for the company. If you’re unsure, contact us first on <a href={site.phoneHref}>{site.phone}</a>.</p>
+</Legal>

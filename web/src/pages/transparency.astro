@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+
+const docs = ['Certificate of incorporation', 'Articles of Association / constitution', 'Annual report', 'Audited accounts', 'AGM minutes'];
+---
+<Base title="Transparency & reports | Mankatha" description="Company facts, financial rules, reporting and documents for MANKATHA PVT LTD (PV00301318). Shareholders deserve to know exactly how we're run.">
+  <PageHero
+    crumbs={[['Transparency']]}
+    eyebrow="Transparency" icon="shield"
+    title="Built on"
+    accent="accountability."
+    lead="Our shareholders and supporters deserve to know exactly how the company is run. Here are the facts, the rules we follow, and the documents behind them."
+  />
+
+  <section class="container section">
+    <div class="split split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Company facts" icon="file" title="The" accent="essentials" />
+        <div class="table-wrap">
+          <table class="kv">
+            <tbody>
+              <tr><td>Company name</td><td>{site.legalName}</td></tr>
+              <tr><td>Type</td><td>Private limited company</td></tr>
+              <tr><td>Registration no.</td><td>{site.regNo}</td></tr>
+              <tr><td>Date registered</td><td>{site.registered}</td></tr>
+              <tr><td>Registered under</td><td>Companies Act of Sri Lanka</td></tr>
+              <tr><td>Registered office</td><td>{site.address}</td></tr>
+              <tr><td>Bank</td><td>{site.bank} (sole corporate account)</td></tr>
+              <tr><td>Share capital</td><td>1,000 shares at Rs. 5,000 each</td></tr>
+              <tr><td>Charity status</td><td>Not a registered charity</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="reveal">
+        <SectionHead eyebrow="Money" icon="bank" title="How money" accent="is handled" />
+        <ol class="num-list">
+          <li><span>All income, investment and spending goes through <strong>one official corporate bank account</strong>.</span></li>
+          <li><span><strong>At least two authorised people</strong> oversee every transaction.</span></li>
+          <li><span><strong>No transaction</strong> is made in the company’s name without formal approval.</span></li>
+          <li><span>Donations and incentives, given or received, go <strong>only through official channels</strong>.</span></li>
+          <li><span>Financial information is <strong>disclosed to members</strong> regularly.</span></li>
+        </ol>
+        <div class="notice mt-2">
+          <Icon name="alert" />
+          <p>No employee or manager may accept money personally on the company’s behalf. If anyone asks you to pay into a personal account, please don’t. <a href="/contact">Contact us first</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <SectionHead eyebrow="Reporting" icon="chart" title="How we" accent="report" />
+    <div class="grid g3">
+      {[
+        ['users', 'Annual General Meeting', 'Shareholders meet once a year to review progress and accounts.'],
+        ['file', 'Audited accounts', 'Annual accounts, prepared in line with Sri Lankan company law.'],
+        ['sprout', 'Progress updates', 'Regular news from the farm, published on our Updates page.'],
+      ].map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${i * 0.08}s`}><div class="icon-badge"><Icon name={ic} /></div><h3>{t}</h3><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Documents" icon="book" title="Available" accent="on request" lead="These documents are available to shareholders and, where appropriate, to the public. Use the form to request any of them." />
+        <ul class="doc-list">{docs.map((d) => <li><Icon name="file" size={20} /> <span>{d}</span> <span class="status status-discussion">On request</span></li>)}</ul>
+      </div>
+      <div class="panel form-panel reveal">
+        <h2 class="form-title">Request a document</h2>
+        <p class="muted">Tell us which document you’re looking for and why, and we’ll get back to you.</p>
+        <ContactForm preset="Governance documents" showInterest={false} submit="Request document" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .doc-list li { display: flex; align-items: center; gap: .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem 1.25rem; }
+  .doc-list li :global(svg) { color: var(--green); }
+  .doc-list .status { margin-left: auto; }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  .form-title { font-size: 2rem; margin-bottom: .5rem; }
+</style>

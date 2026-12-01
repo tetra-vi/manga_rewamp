@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="Our model | 50 owners, one vote each | Mankatha" description="How Mankatha's share model works: 1,000 shares at Rs. 5,000, up to 50 shareholders with 20 shares each, a 60/40 local–foreign split, and shared profits.">
+  <PageHero
+    crumbs={[['About', '/about'], ['Our model']]}
+    eyebrow="Our model" icon="chart"
+    title="Equal ownership,"
+    accent="shared prosperity."
+    lead="A share structure designed so no one controls the company alone, local and global members are balanced, and every owner has an equal voice."
+    image="gallery-img5"
+    imageAlt="Members meeting together"
+  />
+
+  <section class="container section">
+    <div class="nums">
+      {[['1,000', 'Total shares'], ['Rs. 5,000', 'Per share'], ['50', 'Shareholders maximum'], ['20', 'Shares each at full capacity']].map(([v, l], i) => (
+        <div class="num reveal" style={`--d:${i * 0.08}s`}>
+          <div class="num-v" data-count>{v}</div>
+          <div class="muted">{l}</div>
+        </div>
+      ))}
+    </div>
+    <p class="lead center narrow mt-3 reveal">At full capacity, every shareholder holds the same 20 shares (Rs. 100,000). Equal holdings mean equal votes: <strong>one person, one vote</strong>.</p>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel split split-top pad">
+      <div class="reveal">
+        <SectionHead eyebrow="Balanced citizenship" icon="globe" title="Rooted at home," accent="open to the world." lead="The 60/40 split keeps the company rooted in Valvettithurai while welcoming the diaspora as full partners." />
+      </div>
+      <div class="reveal">
+        <div class="bar" role="img" aria-label="60% of shares for Sri Lankan or dual citizens, 40% for foreign citizens">
+          <span style="flex:60" class="b1">60%</span><span style="flex:40" class="b2">40%</span>
+        </div>
+        <div class="table-wrap mt-2">
+          <table>
+            <thead><tr><th>Group</th><th>Share</th><th>Shares</th><th>Places</th></tr></thead>
+            <tbody>
+              <tr><td><span class="dot d1"></span>Sri Lankan or dual citizens</td><td>60%</td><td>600</td><td>30</td></tr>
+              <tr><td><span class="dot d2"></span>Foreign citizens</td><td>40%</td><td>400</td><td>20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead eyebrow="Profits" icon="coins" title="How profits" accent="are used" center />
+    <div class="grid g3">
+      {[
+        ['coins', 'Dividends', 'Paid to members in proportion to their investment, as fair recognition of what each person has put in.'],
+        ['repeat', 'Reinvestment', 'New land, buildings and profit-generating industries for long-term stability.'],
+        ['heart', 'Social contribution', 'Financial support for registered Sri Lankan NGOs carrying out social development in Valvettithurai.'],
+      ].map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${i * 0.1}s`}>
+          <span class="card-num">0{i + 1}</span>
+          <div class="icon-badge"><Icon name={ic} /></div>
+          <h3>{t}</h3><p class="muted">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="split split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Assets" icon="home" title="What we" accent="own" />
+        <ul class="check-list">
+          <li><span><strong>Land and buildings.</strong> Immovable property as a long-term economic foundation, starting with our five acres.</span></li>
+          <li><span><strong>Productive industries.</strong> Farming and production that generate steady income.</span></li>
+          <li><span><strong>Collective capital.</strong> 1,000 shares at Rs. 5,000 each: transparent, balanced ownership.</span></li>
+          <li><span><strong>One corporate bank account.</strong> Every transaction is centralised, accountable and traceable.</span></li>
+        </ul>
+      </div>
+      <div class="example reveal">
+        <span class="eyebrow"><Icon name="lightbulb" /> An example</span>
+        <h3>Say you join with the maximum holding</h3>
+        <p>You buy 20 shares at Rs. 5,000 each, a total of Rs. 100,000, paid only into the company account at Peoples Bank, Valvettithurai.</p>
+        <p>You become one of up to 50 shareholders, with the same voting weight as every other full shareholder. When the company makes a profit, part is paid out as dividends in proportion to your holding, part is reinvested, and part supports community development.</p>
+        <div class="btn-row mt-2">
+          <a href="/participate/shareholders" class="btn btn-dark">Become a shareholder <Icon name="arrow" class="arrow" /></a>
+          <a href="/about/governance" class="link-arrow">Read our governance <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .num { background: var(--surface); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; border: 1px solid var(--line); }
+  .num-v { font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--green-2); letter-spacing: -.03em; line-height: 1.1; margin-bottom: .4rem; }
+  .pad { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .bar { display: flex; height: 64px; border-radius: 999px; overflow: hidden; font-weight: 500; }
+  .bar span { display: grid; place-items: center; }
+  .b1, .d1 { background: var(--green); color: #fff; }
+  .b2, .d2 { background: var(--lime); color: var(--ink); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .6rem; }
+  .example { background: var(--lime); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 3rem); }
+  .example .eyebrow { background: rgb(255 255 255 / 55%); }
+  .example h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+  .example p { color: var(--ink-2); }
+  @media (max-width: 960px) { .nums { grid-template-columns: 1fr 1fr; } }
+</style>

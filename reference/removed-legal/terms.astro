@@ -1,0 +1,38 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Terms of use" description="Terms for using the MANKATHA PVT LTD website." updated="1 December 2026">
+  <p>These terms apply to your use of this website, run by {site.legalName} ({site.regNo}), {site.address}. By using the site, you agree to them.</p>
+
+  <h2>Information only</h2>
+  <p>The content on this website is for general information about Mankatha and its activities. It is not an offer or invitation to buy shares or any other financial product, and it is not financial, legal or tax advice. Please read our <a href="/disclaimer">disclaimer</a>.</p>
+
+  <h2>Accuracy</h2>
+  <p>We work to keep information accurate and up to date, but we can’t guarantee that everything is complete or current. Figures such as land area, tree counts and capacities are approximate and may change.</p>
+
+  <h2>Your use of the site</h2>
+  <ul>
+    <li>Don’t submit false information through our forms.</li>
+    <li>Don’t try to disrupt the site or its forms, or gain unauthorised access to them.</li>
+    <li>Don’t use the site for any unlawful purpose.</li>
+  </ul>
+
+  <h2>Intellectual property</h2>
+  <p>The text, photos, logo and design on this site belong to Mankatha or are used with permission. You may share links to our pages. Please ask before reusing our content or images elsewhere.</p>
+
+  <h2>Links to other sites</h2>
+  <p>We link to services such as Google Maps, YouTube and WhatsApp. We are not responsible for their content or practices.</p>
+
+  <h2>Payments</h2>
+  <p>We never take payments through this website. Contributions and share payments are accepted only into our official corporate account at {site.bank}, after we have contacted you directly. Mankatha is not responsible for money paid to anyone else.</p>
+
+  <h2>Liability</h2>
+  <p>As far as the law allows, Mankatha is not liable for any loss arising from your use of, or reliance on, this website.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of Sri Lanka.</p>
+
+  <h2>Contact</h2>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.phoneHref}>{site.phone}</a></p>
+</Legal>

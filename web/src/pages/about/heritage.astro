@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+const timeline = [
+  ['1505', 'The Portuguese arrive in Colombo, beginning foreign intervention in Sri Lanka.'],
+  ['1519', 'Sangiliyan (Sekarasasekara VII) takes the throne. His mother came from Mangatha, Valvettithurai.'],
+  ['1544', 'Sangiliyan campaigns in Mannar against Portuguese-backed influence.'],
+  ['1561', 'After 42 years of rule and resistance, Sangiliyan withdraws to the Vanni.'],
+  ['1616', 'Sangili Kumaran becomes the last king of Jaffna and allies with the Thanjavur Nayaks.'],
+  ['1618', 'Rebellions led by Dom Louis are defeated by the king’s forces under Varunakulathan.'],
+  ['1619', 'Sangili Kumaran is captured at sea on 5 June and later executed in Goa, ending Tamil rule in Jaffna.'],
+];
+---
+<Base title="Heritage | The story behind the name Mankatha" description="Mankatha's name honours the coastal heritage of Valvettithurai and the commander Varunakulathan, who defended the Jaffna Kingdom between 1505 and 1619." ogImage="farming6">
+  <PageHero
+    crumbs={[['About', '/about'], ['Heritage']]}
+    eyebrow="Heritage · Who is Mankatha?" icon="book"
+    title="A name rooted"
+    accent="in courage."
+    lead="Mankatha is not named after a single person but after a historical identity rooted in courage, resistance and leadership."
+    image="farming6"
+    imageAlt="Fisherman silhouetted against a sunset sky on the coast"
+  />
+
+  <section class="container section">
+    <div class="split split-top">
+      <SectionHead eyebrow="The story" icon="book" title="Varunakulathan," accent="the coastal commander" />
+      <div class="prose reveal">
+        <p>At the centre of the Mankatha story stands <strong>Varunakulathan</strong>, a coastal commander whose role in the final years of the Jaffna Kingdom was both decisive and symbolic.</p>
+        <p>Varunakulathan served King Sangili Kumaran, the last ruler of Jaffna, and commanded forces along the kingdom’s sea borders. With the support of King Raghunatha Nayaka of Thanjavur, forces under his command crushed the rebellions of 1618, briefly restoring stability to Sangili Kumaran’s rule.</p>
+        <p>He stands for loyalty, resilience and the defence of sovereignty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel-dark tl-wrap">
+      <span class="eyebrow">A history of resistance · 1505–1619</span>
+      <ol class="tl">
+        {timeline.map(([y, t], i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}>
+            <span class="tl-y">{y}</span>
+            <p>{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="narrow center reveal">
+      <blockquote class="big-quote">The story of Mankatha is one of resistance, identity and sacrifice. It reminds us of history’s lessons and is a beacon for future generations.</blockquote>
+      <p class="lead mt-2" style="margin-inline:auto">We carry the name to remind ourselves that Valvai’s future is ours to protect and build.</p>
+      <p class="muted small mt-2">Shared as cultural heritage. The modern company, founded in 2024, is a separate story.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose p { color: var(--ink-2); font-size: 1.08rem; }
+  .tl-wrap { padding: clamp(2rem, 5vw, 4rem); }
+  .tl { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; }
+  .tl li { border-top: 1px solid rgb(255 255 255 / 20%); padding-top: 1.25rem; position: relative; }
+  .tl li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+  .tl-y { font-size: 1.8rem; color: var(--lime); letter-spacing: -.02em; }
+  .tl p { color: #c7d0c9; font-size: .88rem; margin-top: .5rem; }
+  .big-quote { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.3; letter-spacing: -.02em; margin: 0; }
+  .small { font-size: .85rem; }
+  @media (max-width: 1100px) { .tl { grid-template-columns: repeat(4, 1fr); row-gap: 2rem; } }
+  @media (max-width: 620px) { .tl { grid-template-columns: 1fr; } }
+</style>

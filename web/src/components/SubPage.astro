@@ -1,0 +1,42 @@
+---
+// Shared layout for the three Farm sub-pages: intro + key facts + photo strip + CTA.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo } from '../lib/img';
+interface Props { facts: { icon: string; label: string; text: string }[]; photos: { img: string; alt: string }[] }
+const { facts, photos } = Astro.props;
+---
+<section class="container section">
+  <div class="split split-top">
+    <div class="sp-text reveal"><slot /></div>
+    <div class="facts reveal">
+      {facts.map((f) => (
+        <div class="fact">
+          <div class="icon-badge"><Icon name={f.icon} /></div>
+          <div><h4>{f.label}</h4><p class="muted">{f.text}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="container section-tight">
+  <div class="strip">
+    {photos.map((p) => (
+      <div class="strip-item reveal"><Image src={photo(p.img)} alt={p.alt} widths={[400, 700]} sizes="(max-width: 620px) 90vw, 33vw" /></div>
+    ))}
+  </div>
+</section>
+<slot name="after" />
+<style>
+  .sp-text :global(p) { color: var(--ink-2); }
+  .sp-text :global(h2) { margin-bottom: 1.25rem; }
+  .facts { display: grid; gap: .9rem; }
+  .fact { display: flex; gap: 1rem; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; border: 1px solid var(--line); }
+  .fact .icon-badge { margin: 0; }
+  .fact h4 { margin-bottom: .2rem; }
+  .fact p { margin: 0; font-size: .93rem; }
+  .strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem; }
+  .strip-item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3.2; }
+  .strip-item :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr; } }
+</style>

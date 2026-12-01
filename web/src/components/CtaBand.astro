@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { photo, portrait } from '../lib/img';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="container section-tight">
+  <div class="cta panel-dark reveal">
+    <div class="cta-text">
+      <span class="eyebrow"><Icon name="sprout" /> Take part</span>
+      <h2>Let's grow Valvai <span class="accent">together</span></h2>
+      <p class="lead">Invest, partner, volunteer or simply ask a question. Every hand helps Valvettithurai grow.</p>
+      <div class="btn-row mt-2">
+        <a href="/participate" class="btn btn-lime">How to participate <Icon name="arrow" class="arrow" /></a>
+        <a href={site.phoneHref} class="btn btn-ghost-dark"><Icon name="phone" /> {site.phone}</a>
+      </div>
+      <div class="avatars mt-2">
+        {['about-man', 'about-man4', 'about-man1'].map((p) => <Image src={portrait(p)} alt="" width={80} height={80} />)}
+        <span>Started by local and diaspora members of Valvai</span>
+      </div>
+    </div>
+    <div class="cta-img">
+      <Image class="kenburns" src={photo('farming5')} alt="Fisherman casting a net at sunset off the Valvettithurai coast" widths={[480, 800]} sizes="(max-width: 960px) 100vw, 40vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; }
+  .cta-text { padding: clamp(2rem, 5vw, 4rem); }
+  .cta h2 { color: #fff; }
+  .lime { color: var(--lime); }
+  .cta-img { position: relative; min-height: 320px; overflow: hidden; }
+  .cta-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .btn-ghost-dark { color: #fff; border-color: rgb(255 255 255 / 30%); }
+  .btn-ghost-dark:hover { border-color: #fff; }
+  .avatars { display: flex; align-items: center; font-size: .85rem; color: #b9c4bb; }
+  .avatars :global(img) { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); margin-right: -10px; }
+  .avatars span { margin-left: 1.25rem; }
+  @media (max-width: 960px) { .cta { grid-template-columns: 1fr; } .cta-img { min-height: 240px; } }
+</style>

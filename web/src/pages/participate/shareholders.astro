@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { site } from '../../data/site';
+
+const faq = [
+  { q: 'How many shares can I hold?', a: '<p>Up to 20, at Rs. 5,000 each. This keeps ownership equal.</p>' },
+  { q: 'I live abroad. Can I join?', a: '<p>Yes. 40% of shares (400) are set aside for foreign citizens.</p>' },
+  { q: 'When can I apply?', a: '<p>New shareholder requests are confirmed between 1 January and 31 March each year. You can enquire at any time.</p>' },
+  { q: 'Is there a joining incentive?', a: '<p>Each year the company announces an incentive amount for joining as a shareholder. Ask us for this year’s details.</p>' },
+  { q: 'How do I know my money is safe?', a: `<p>All payments go only into our official corporate account at ${site.bank}. At least two authorised people oversee every transaction. Never pay anyone personally.</p>` },
+];
+const steps = [
+  ['Get in touch', 'Send an enquiry using the form below, or call or WhatsApp us.'],
+  ['Talk it through', 'We explain the model, answer your questions and share the information you need.'],
+  ['Apply in the window', 'Your request is confirmed between 1 January and 31 March.'],
+  ['Pay safely', `Pay only into the official corporate account at ${site.bank}. We send the bank details to you directly.`],
+];
+---
+<Base title="Become a shareholder | Mankatha" description="Hold up to 20 Mankatha shares at Rs. 5,000 each, with one vote per person. Open to Sri Lankan, dual and foreign citizens. Apply 1 January – 31 March.">
+  <PageHero
+    crumbs={[['Participate', '/participate'], ['Shareholders']]}
+    eyebrow="Participate · Shareholders" icon="chart"
+    title="Own a fair share of"
+    accent="Valvai's future."
+    lead="Become one of up to 50 owners of a community company building land and industry in Valvettithurai."
+    chips={['Max 20 shares', 'Rs. 5,000 per share', 'Apply 1 Jan – 31 Mar']}
+    image="gallery-img1"
+    imageAlt="Members visiting the land"
+  >
+    <div class="btn-row mt-2"><a href="#enquire" class="btn btn-primary">Enquire now <Icon name="arrow" class="arrow" /></a></div>
+  </PageHero>
+
+  <section class="container section">
+    <div class="glance">
+      {[['Rs. 5,000', 'per share'], ['20', 'shares maximum per person'], ['50', 'shareholders in total'], ['1 Jan – 31 Mar', 'application window']].map(([v, l]) => (
+        <div class="stat reveal"><div class="stat-value">{v}</div><div class="stat-label">{l}</div></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="split split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Who can join" icon="globe" title="From Sri Lanka" accent="or abroad." lead="Anyone who shares our commitment to Valvettithurai." />
+        <div class="who">
+          <div class="who-item"><span class="pct">60%</span><div><h4>Sri Lankan and dual citizens</h4><p class="muted">600 shares, 30 places</p></div></div>
+          <div class="who-item alt"><span class="pct">40%</span><div><h4>Foreign citizens</h4><p class="muted">400 shares, 20 places</p></div></div>
+        </div>
+        <p class="muted mt-2">Holdings are capped so ownership stays equal and the company stays true to “one person, one vote”.</p>
+      </div>
+      <div class="rights panel reveal">
+        <h3>Your rights as a shareholder</h3>
+        <ul class="check-list mt-1">
+          <li><span>An equal vote on company matters</span></li>
+          <li><span>Dividends in proportion to your investment</span></li>
+          <li><span>Regular financial disclosure and an invitation to the AGM</span></li>
+          <li><span>Priority for Executive Committee places</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead eyebrow="How to join" icon="check" title="Four simple" accent="steps" center />
+    <ol class="steps">
+      {steps.map(([t, d], i) => (
+        <li class="reveal" style={`--d:${i * 0.08}s`}>
+          <span class="n">{i + 1}</span>
+          <h3>{t}</h3>
+          <p class="muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container section-tight" id="enquire">
+    <div class="split split-5-7 split-top">
+      <div>
+        <SectionHead eyebrow="Questions" icon="lightbulb" title="Common" accent="questions" />
+        <Faq items={faq} />
+        <a href="/faq" class="link-arrow mt-2">More questions <Icon name="arrow" /></a>
+      </div>
+      <div class="panel form-panel reveal">
+        <h2 class="form-title">Enquire now</h2>
+        <p class="muted">Tell us a little about yourself and we’ll be in touch with everything you need.</p>
+        <ContactForm preset="Becoming a shareholder" showInterest={false} submit="Send enquiry" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .glance .stat { background: var(--surface); padding: 1.75rem 1rem; }
+  .who { display: grid; gap: .9rem; }
+  .who-item { display: flex; gap: 1.25rem; align-items: center; background: var(--surface); padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--line); }
+  .who-item p { margin: 0; }
+  .pct { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 1.35rem; }
+  .alt .pct { background: var(--lime); color: var(--ink); }
+  .rights { padding: 2rem; border: 1px solid var(--line); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .steps li { background: var(--surface); border-radius: var(--radius); padding: 1.75rem; border: 1px solid var(--line); }
+  .n { width: 40px; height: 40px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 500; margin-bottom: 1rem; }
+  .steps h3 { margin-bottom: .5rem; }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  .form-title { font-size: 2rem; margin-bottom: .5rem; }
+  @media (max-width: 960px) { .glance, .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .glance, .steps { grid-template-columns: 1fr; } }
+</style>

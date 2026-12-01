@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/FormShell.astro';
+import Field from '../components/Field.astro';
+import { endpoints } from '../data/site';
+const ways = [
+  ['sprout', 'On the farm', 'Help with planting, harvest days and caring for the land in Valvettithurai.'],
+  ['lightbulb', 'Skills and advice', 'Share professional know-how in agriculture, finance, law, tech or marketing.'],
+  ['users', 'Community outreach', 'Connect local residents and the diaspora with what we’re building.'],
+  ['camera', 'Events and media', 'Photograph our progress, organise meetings, or help tell our story online.'],
+];
+const help = ['On the farm', 'Skills & advice', 'Community outreach', 'Events & media', 'Other'];
+---
+<Base title="Volunteer | Lend a hand to Valvettithurai | Mankatha" description="Help on the farm, share professional skills, connect the community or tell our story. Volunteering with Mankatha is open to locals and the diaspora." ogImage="volun-img">
+  <PageHero
+    crumbs={[['Get involved', '/get-involved'], ['Volunteer']]}
+    eyebrow="Volunteer" icon="hand"
+    title="Lend a hand,"
+    accent="build a legacy."
+    lead="Together we can build a community where trust, social value and economic progress go hand in hand."
+    chips={['Local & diaspora welcome', 'Flexible time']}
+    image="volun-img"
+    imageAlt="Many hands joined together"
+  >
+    <div class="btn-row mt-2"><a href="#signup" class="btn btn-primary">Sign up <Icon name="arrow" class="arrow" /></a></div>
+  </PageHero>
+
+  <section class="container section">
+    <SectionHead eyebrow="Ways to help" icon="hand" title="Every hand helps" accent="Valvai grow." lead="Whether you live in Valvettithurai or abroad, there’s a way to give your time and talent." center />
+    <div class="grid g4">
+      {ways.map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${i * 0.08}s`}><span class="card-num">0{i + 1}</span><div class="icon-badge"><Icon name={ic} /></div><h3>{t}</h3><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel-dark abroad">
+      <div class="reveal">
+        <span class="eyebrow"><Icon name="globe" /> Volunteering from abroad</span>
+        <h2>You don’t have to be here <span class="lime">to make a difference.</span></h2>
+        <p class="lead mt-1">Diaspora volunteers can help remotely: reviewing plans, mentoring, designing, translating, or spreading the word in their own community. If you’re visiting home, let us know and come and see the farm.</p>
+      </div>
+      <div class="reveal">
+        <h3 class="gain-title">What you’ll gain</h3>
+        <ul class="check-list">
+          <li><span>Help empower and develop the Valvettithurai community</span></li>
+          <li><span>Gain real leadership and management experience</span></li>
+          <li><span>Connect with passionate, like-minded people</span></li>
+          <li><span>Be part of a team driving meaningful change</span></li>
+          <li><span>Show your commitment to social responsibility</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="signup">
+    <div class="split split-5-7 split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Sign up" icon="check" title="Become a" accent="volunteer" lead="Tell us a little about yourself and how you’d like to help. We’ll be in touch." />
+        <blockquote class="quote">“Join us as we work towards a brighter future for Valvettithurai.”</blockquote>
+      </div>
+      <div class="panel form-panel reveal">
+        <FormShell endpoint={endpoints.volunteer} kind="volunteer" submit="Sign me up" successTitle="Welcome aboard!" successText="Thank you for offering your time. We’ll be in touch soon about how you can help.">
+          <Field name="Name" label="Your name" required autocomplete="name" />
+          <Field name="Email" label="Email address" type="email" required autocomplete="email" />
+          <Field name="PhoneNumber" label="Phone / WhatsApp" type="tel" autocomplete="tel" />
+          <Field name="Occupation" label="Occupation" />
+          <Field name="Address" label="Town / country" full />
+          <fieldset>
+            <legend>How would you like to help?</legend>
+            <div class="pills">{help.map((h) => <label class="pill"><input type="checkbox" name="Help" value={h} /><span>{h}</span></label>)}</div>
+          </fieldset>
+          <Field name="Message" label="Tell us more about how you'd like to help" textarea required maxlength={1000} />
+        </FormShell>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .abroad { padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .abroad h2 { color: #fff; }
+  .lime { color: var(--lime); }
+  .gain-title { color: #fff; margin-bottom: 1.25rem; }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  @media (max-width: 960px) { .abroad { grid-template-columns: 1fr; } }
+</style>

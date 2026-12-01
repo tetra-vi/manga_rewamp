@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string; label: string; type?: string; required?: boolean;
+  textarea?: boolean; maxlength?: number; autocomplete?: string; full?: boolean; placeholder?: string;
+}
+const { name, label, type = 'text', required = false, textarea = false, maxlength, autocomplete, full = false, placeholder } = Astro.props;
+const id = `f-${name}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<div class:list={['field', { full: full || textarea }]}>
+  <label for={id}>{label}{required && <span class="req" aria-hidden="true"> *</span>}</label>
+  {textarea
+    ? <textarea id={id} name={name} required={required} maxlength={maxlength} rows="5" placeholder={placeholder}></textarea>
+    : <input id={id} name={name} type={type} required={required} autocomplete={autocomplete} placeholder={placeholder} />}
+  {textarea && maxlength && <span class="count" data-count-for={name} aria-live="polite">0/{maxlength}</span>}
+</div>

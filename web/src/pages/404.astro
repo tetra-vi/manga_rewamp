@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found | Mankatha" description="Sorry, we couldn't find that page." cta={false}>
+  <section class="container section">
+    <div class="panel nf">
+      <span class="eyebrow"><Icon name="leaf" /> 404</span>
+      <h1>This path hasn’t <span class="accent">taken root.</span></h1>
+      <p class="lead mt-2">Sorry, we couldn’t find that page. It may have moved when we rebuilt the site.</p>
+      <div class="btn-row mt-2" style="justify-content:center">
+        <a href="/" class="btn btn-primary">Back to home <Icon name="arrow" class="arrow" /></a>
+        <a href="/contact" class="btn btn-ghost">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: clamp(3rem, 8vw, 6rem) 2rem; text-align: center; }
+  .nf .lead { margin-inline: auto; }
+</style>

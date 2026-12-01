@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SubPage from '../../components/SubPage.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="Cultivation | Fruit trees & crops | Mankatha" description="450+ fruit trees, coconut, palmyra, teak, areca nut and banana, watered by micro-irrigation on Mankatha's five-acre farm in Valvettithurai." ogImage="farming12">
+  <PageHero
+    crumbs={[['The Farm', '/farm'], ['Cultivation']]}
+    eyebrow="The Farm · Cultivation" icon="tree"
+    status={{ label: 'Operating', kind: 'operating' }}
+    title="Growing on"
+    accent="five acres."
+    lead="The first of our activities, and already under way: fruit trees, plantation crops and a model farm on land we have brought back to life."
+    image="farming12"
+    imageAlt="Farmer standing in a green field"
+  />
+  <SubPage
+    facts={[
+      { icon: 'tree', label: '450+ fruit trees', text: 'Planted across the five-acre site.' },
+      { icon: 'leaf', label: 'Plantation crops', text: 'Coconut, teak, areca nut and banana added for long-term value.' },
+      { icon: 'water', label: 'Micro-irrigation', text: 'Water used carefully, right where plants need it.' },
+      { icon: 'factory', label: 'Machinery & model farm', text: 'Land-preparation machinery and a small farm to trial crops and methods.' },
+    ]}
+    photos={[{ img: 'farming11', alt: 'Hands tending young plants' }, { img: 'farming2', alt: 'Workers in rows of crops' }, { img: 'farming1', alt: 'Green crop field' }]}
+  >
+    <span class="eyebrow"><Icon name="sprout" /> What we've done</span>
+    <h2>Bringing the land <span class="accent">back to life.</span></h2>
+    <p>When we took over the land, it needed work. We cleared and improved it, fertilised the existing coconut trees, cleaned the palmyra, and renovated two wells. Then we started planting.</p>
+    <p>Today, more than 450 fruit trees are growing alongside coconut, teak, areca nut and banana, watered by a micro-irrigation system. A small model farm lets us test crops and methods before scaling up.</p>
+    <div class="btn-row mt-2">
+      <a href="/volunteer" class="btn btn-primary">Volunteer your skills <Icon name="arrow" class="arrow" /></a>
+      <a href="/participate/partners" class="btn btn-ghost">Partner on cultivation</a>
+    </div>
+  </SubPage>
+</Base>

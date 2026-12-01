@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/img';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('updates');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const others = (await getCollection('updates')).filter((p) => p.id !== post.id).slice(0, 2);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, datePublished: post.data.date.toISOString(),
+  author: { '@type': 'Organization', name: post.data.author }, publisher: { '@type': 'Organization', name: 'MANKATHA PVT LTD' },
+};
+---
+<Base title={`${post.data.title} | Mankatha`} description={post.data.summary} ogImage={post.data.cover} jsonLd={ld}>
+  <article class="container">
+    <header class="art-head">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span>/</span><a href="/updates">Updates</a></nav>
+      <div class="meta"><span class="status status-open">{post.data.category}</span><time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time><span>· {post.data.author}</span></div>
+      <h1>{post.data.title}</h1>
+      <p class="lead mt-2">{post.data.summary}</p>
+    </header>
+    <div class="cover"><Image src={photo(post.data.cover)} alt="" widths={[800, 1400]} sizes="100vw" loading="eager" /></div>
+    <div class="body"><Content /></div>
+  </article>
+
+  {others.length > 0 && (
+    <section class="container section-tight">
+      <h2 class="more-title">More updates</h2>
+      <div class="grid g2">
+        {others.map((p) => (
+          <a href={`/updates/${p.id}`} class="photo-card">
+            <div class="ph"><Image src={photo(p.data.cover)} alt="" widths={[400, 700]} sizes="50vw" /><span class="tag">{p.data.category}</span></div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <span class="link-arrow">Read more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .art-head { max-width: 820px; margin: clamp(2rem, 5vw, 4rem) auto 2.5rem; text-align: center; }
+  .crumbs { display: flex; justify-content: center; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .meta { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: .88rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .art-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+  .art-head .lead { margin-inline: auto; }
+  .cover { border-radius: var(--radius-lg); overflow: hidden; }
+  .cover :global(img) { width: 100%; max-height: 560px; object-fit: cover; }
+  .body { max-width: 720px; margin: clamp(2rem, 5vw, 3.5rem) auto; font-size: 1.1rem; color: var(--ink-2); }
+  .body :global(h2) { font-size: 1.7rem; color: var(--ink); margin: 2.25rem 0 1rem; }
+  .body :global(ul) { padding-left: 1.2rem; }
+  .body :global(li) { margin-bottom: .4rem; }
+  .body :global(a) { color: var(--green); font-weight: 500; }
+  .body :global(strong) { color: var(--ink); }
+  .more-title { font-size: 2rem; margin-bottom: 1.5rem; }
+</style>

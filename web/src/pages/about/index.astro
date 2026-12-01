@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/img';
+import { site } from '../../data/site';
+
+const values = [
+  ['scale', 'Legal integrity', 'We operate strictly within Sri Lankan corporate law.'],
+  ['shield', 'Asset protection', 'Everything we acquire is safeguarded as a long-term collective asset of Valvettithurai.'],
+  ['file', 'Transparency', 'One official bank account, structured oversight and regular disclosure to members.'],
+  ['coins', 'Balanced returns', 'Dividends, reinvestment and social contribution, kept in fair balance.'],
+  ['home', 'Community legacy', 'Working, through member consultation, towards land and buildings one day becoming community property.'],
+];
+const more = [
+  ['chart', 'Our model', 'How shares, ownership and profits work.', '/about/model', 'gallery-img5'],
+  ['shield', 'Governance', 'Who runs the company, and how they’re held to account.', '/about/governance', 'gallery-img2'],
+  ['users', 'Our people', 'The team behind Mankatha.', '/about/people', 'gallery-img6'],
+  ['sprout', 'Our journey', 'From a WhatsApp discussion to a working farm.', '/about/journey', 'farming11'],
+  ['book', 'Heritage', 'The story behind the name.', '/about/heritage', 'farming6'],
+];
+---
+<Base title="About Mankatha | A community company for Valvettithurai" description="MANKATHA PVT LTD (PV00301318) unites the Valvai diaspora and local residents in one legally structured company investing in land and industry.">
+  <PageHero
+    crumbs={[['About']]}
+    eyebrow="About us"
+    title="Collective goodwill,"
+    accent="legally structured."
+    lead="A community-oriented company turning the goodwill of the Valvai diaspora and local residents into lasting development for Valvettithurai."
+    chips={[`Registered ${site.registered}`, `Reg. No. ${site.regNo}`, 'Companies Act of Sri Lanka']}
+    image="gallery-img6"
+    imageAlt="Mankatha team members at the Valvettithurai office"
+  />
+
+  <section class="container section">
+    <div class="split split-7-5 split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Who we are" title="Giving goodwill" accent="a structure." />
+        <div class="prose">
+          <p>Mankatha is a private limited company created to support the social and economic development of Valvettithurai (Valvai) through collective investment.</p>
+          <p>For years, people from Valvai at home and around the world have wanted to give back. Mankatha gives that goodwill a structure: a company registered under the Companies Act of Sri Lanka, run within corporate law, with social responsibility at its core.</p>
+          <p>We invest in two things: <strong>immovable assets</strong> such as land and buildings, and <strong>profit-generating industries</strong> that create long-term income. Both Sri Lankan and foreign citizens can become shareholders. Individual holdings are capped so that no one person can dominate, and we are working towards a true “one person, one vote” company.</p>
+          <p>Our earnings are split three ways: dividends for members, reinvestment into new property and industry, and contributions to registered Sri Lankan NGOs doing development work in Valvettithurai.</p>
+        </div>
+      </div>
+      <aside class="reg panel reveal">
+        <h3>Registration</h3>
+        <table class="kv mt-1">
+          <tbody>
+            <tr><td>Company name</td><td>{site.legalName}</td></tr>
+            <tr><td>Type</td><td>Private limited company</td></tr>
+            <tr><td>Registration no.</td><td>{site.regNo}</td></tr>
+            <tr><td>Date registered</td><td>{site.registered}</td></tr>
+            <tr><td>Registered under</td><td>Companies Act of Sri Lanka</td></tr>
+            <tr><td>Registered office</td><td>No 11, Modern Market, Valvettithurai, Jaffna</td></tr>
+            <tr><td>Bank</td><td>{site.bank}</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small mt-1">Registration lets Mankatha invest lawfully, own land and other assets, take on Sri Lankan and foreign shareholders, and act as a single collective platform for community development.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel-dark pvm">
+      <blockquote class="quote reveal">“Not merely an investment vehicle, but a structured platform that safeguards collective capital while directing it toward assets and industries that support sustainable growth.”</blockquote>
+      <div class="grid g3 mt-4">
+        {[
+          ['Our purpose', 'To unite the Valvai diaspora and local residents in one accountable company, turning voluntary goodwill into measurable economic and social progress.'],
+          ['Our vision', 'A sustainable, collectively owned economic future for Valvettithurai, built on equality, transparency and shared responsibility.'],
+          ['Our mission', 'To invest community capital in land and profit-generating industries, run them with financial discipline, and share the returns fairly.'],
+        ].map(([t, d], i) => (
+          <div class="pvm-item reveal" style={`--d:${i * 0.1}s`}>
+            <span class="pvm-n">0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead eyebrow="What drives us" icon="star" title="Our" accent="values" center />
+    <div class="values">
+      {values.map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${i * 0.06}s`}>
+          <div class="icon-badge"><Icon name={ic} /></div>
+          <h3>{t}</h3>
+          <p class="muted">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <SectionHead eyebrow="Explore more" icon="arrow" title="Get to know" accent="Mankatha" />
+    <div class="more">
+      {more.map(([ic, t, d, h, img]) => (
+        <a href={h} class="img-card reveal">
+          <Image src={photo(img)} alt="" widths={[400, 700]} sizes="(max-width: 620px) 90vw, 30vw" />
+          <div class="icon-badge"><Icon name={ic} /></div>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose p { color: var(--ink-2); }
+  .reg { padding: 2rem; border: 1px solid var(--line); }
+  .reg .kv td { padding: .75rem 0; font-size: .92rem; }
+  .small { font-size: .85rem; }
+  .pvm { padding: clamp(2rem, 5vw, 4.5rem); }
+  .pvm .quote { color: #fff; max-width: 900px; }
+  .pvm-item { border-top: 1px solid rgb(255 255 255 / 15%); padding-top: 1.25rem; }
+  .pvm-n { color: var(--lime); font-size: .85rem; letter-spacing: .1em; }
+  .pvm-item h3 { color: #fff; margin: .6rem 0; }
+  .pvm-item p { color: #b9c4bb; }
+  .values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .more .img-card { min-height: 300px; }
+  .more .img-card:nth-child(-n + 2) { min-height: 360px; }
+  .more .img-card:nth-child(1) { grid-column: span 2; }
+  @media (max-width: 1100px) { .values { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 960px) { .more { grid-template-columns: 1fr 1fr; } .more .img-card:nth-child(1) { grid-column: span 2; } }
+  @media (max-width: 620px) { .values, .more { grid-template-columns: 1fr; } .more .img-card:nth-child(1) { grid-column: auto; } }
+</style>

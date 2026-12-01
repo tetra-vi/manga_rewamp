@@ -1,0 +1,80 @@
+---
+import { footerCols, site } from '../data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="/" aria-label="Mankatha home"><img src="/brand/logo-dark.svg" alt="Mankatha" width="150" height="29" /></a>
+        <p class="muted">A community company building a self-sustaining Valvettithurai, founded on unity, good governance and shared ownership.</p>
+        <div class="social">
+          <a href={site.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /></a>
+          <a href={`https://www.youtube.com/watch?v=${site.youtubeId}`} aria-label="YouTube" target="_blank" rel="noopener"><Icon name="youtube" size={20} /></a>
+          <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>
+          <a href={site.phoneHref} aria-label="Phone"><Icon name="phone" size={20} /></a>
+        </div>
+      </div>
+
+      {footerCols.map((col) => (
+        <div>
+          <h2 class="ft-title">{col.title}</h2>
+          <ul class="ft-links">
+            {col.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h2 class="ft-title">Contact</h2>
+        <ul class="ft-links ft-contact">
+          <li><a href={site.mapLink} target="_blank" rel="noopener">{site.address}</a></li>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li class="muted">Mon – Fri, 8.00 am – 6.00 pm<br />Sat – Sun, closed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-safety">
+      <Icon name="shield" size={20} />
+      <p>We only accept money into our official corporate account at {site.bank}. Never pay into a personal account. If anyone asks you to, <a href="/contact">contact us first</a>.</p>
+    </div>
+
+    <div class="ft-bottom">
+      <p>© {year} {site.legalName} · Reg. No. {site.regNo} · Registered under the Companies Act of Sri Lanka</p>
+    </div>
+  </div>
+  <div class="ft-word" aria-hidden="true">MANKATHA</div>
+</footer>
+
+<style>
+  .site-footer { background: linear-gradient(180deg, #ffffff 0%, #e2f1fb 55%, #c9e6f8 100%); margin-top: 1.25rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-top: clamp(3rem, 6vw, 4.5rem); overflow: hidden; }
+  .ft-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2rem; }
+  .ft-brand img { width: 150px; margin-bottom: 1rem; }
+  .ft-brand p { font-size: .92rem; max-width: 34ch; }
+  .social { display: flex; gap: .5rem; }
+  .social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); color: var(--ink-2); transition: background .25s, color .25s, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+  .social a:nth-child(1):hover { background: #25d366; }
+  .social a:nth-child(2):hover { background: #ff3d3d; }
+  .social a:nth-child(3):hover { background: var(--sky); }
+  .social a:nth-child(4):hover { background: var(--sun); }
+  .social a:hover { color: #fff; transform: translateY(-5px) rotate(-10deg); }
+  .ft-title { font-size: .95rem; font-weight: 500; letter-spacing: 0; margin-bottom: 1rem; }
+  .ft-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; font-size: .9rem; }
+  .ft-links a { color: var(--muted); text-decoration: none; display: inline-block; transition: color .25s, transform .35s var(--ease); }
+  .ft-links a:hover { color: var(--green); transform: translateX(4px); }
+  .ft-contact li { line-height: 1.45; }
+  .ft-safety { display: flex; gap: .75rem; align-items: flex-start; margin-top: 3rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--green-soft); font-size: .88rem; color: var(--green-2); }
+  .ft-safety :global(svg) { flex-shrink: 0; margin-top: .1rem; }
+  .ft-safety p { margin: 0; }
+  .ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+  .ft-bottom p { margin: 0; }
+  .ft-bottom ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .ft-bottom a { color: var(--muted); }
+  .ft-word { font-size: clamp(4rem, 17vw, 15rem); line-height: .78; letter-spacing: -.04em; text-align: center; color: var(--bg); font-weight: 600; user-select: none; margin-bottom: -.12em;
+    background: linear-gradient(100deg, #ffffff, #bfe3f7, #ffffff, #a9d9f3, #ffffff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradShift 14s ease-in-out infinite alternate; }
+  @media (max-width: 960px) { .ft-grid { grid-template-columns: 1fr 1fr; } .ft-brand { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .ft-grid { grid-template-columns: 1fr; } }
+</style>

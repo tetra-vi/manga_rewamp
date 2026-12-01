@@ -1,0 +1,55 @@
+---
+// Wraps a form: posts to a Google Apps Script endpoint (see scripts/site.ts) and shows a success panel.
+import Icon from './Icon.astro';
+interface Props { endpoint: string; kind: string; submit: string; successTitle: string; successText: string }
+const { endpoint, kind, submit, successTitle, successText } = Astro.props;
+---
+<div class="form-wrap">
+  <form data-endpoint={endpoint} data-kind={kind} class="form" novalidate={false}>
+    <input type="hidden" name="formType" value="Form2" />
+    <slot />
+    <div class="form-foot">
+      <button type="submit" class="btn btn-primary">{submit} <Icon name="arrow" class="arrow" /></button>
+      <p class="form-note">We use your details only to reply to you.</p>
+    </div>
+    <p class="form-status" data-status role="status" aria-live="polite"></p>
+  </form>
+  <div class="form-success" data-success hidden tabindex="-1">
+    <div class="icon-badge"><Icon name="check" /></div>
+    <h3>{successTitle}</h3>
+    <p class="muted">{successText}</p>
+  </div>
+</div>
+
+<style is:global>
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form .full, .form fieldset, .form-foot, .form-status { grid-column: 1 / -1; }
+  .field { display: grid; gap: .4rem; position: relative; }
+  .field label, .form legend { font-size: .85rem; font-weight: 500; color: var(--ink-2); }
+  .req { color: var(--copper); }
+  .field input, .field textarea, .field select {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; width: 100%;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .field textarea { resize: vertical; min-height: 130px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--green); background: var(--surface); box-shadow: 0 0 0 4px rgb(22 121 168 / 12%); }
+  .count { position: absolute; right: .8rem; bottom: .6rem; font-size: .75rem; color: var(--muted); }
+  .form fieldset { border: 0; padding: 0; margin: 0; }
+  .form legend { margin-bottom: .6rem; padding: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pill span { display: inline-block; padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: .9rem; transition: all .2s; }
+  .pill input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pill input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: .5rem; }
+  .form-note { font-size: .8rem; color: var(--muted); margin: 0; }
+  .form-note a { color: var(--muted); }
+  .form-status { margin: 0; font-size: .92rem; }
+  .form-status.ok { color: var(--green); }
+  .form-status.err { color: #a3361f; }
+  .form-success { text-align: center; padding: 2rem 1rem; display: grid; justify-items: center; }
+  .form-success:focus { outline: none; }
+  @media (max-width: 620px) { .form { grid-template-columns: 1fr; } }
+</style>

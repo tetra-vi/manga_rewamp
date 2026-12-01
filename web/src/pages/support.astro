@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/FormShell.astro';
+import Field from '../components/Field.astro';
+import { endpoints, site } from '../data/site';
+const amounts = ['5,000', '10,000', '25,000', '50,000', 'Other'];
+---
+<Base title="Support Mankatha | Pledge a contribution to Valvai" description="Pledge a contribution towards community assets and development in Valvettithurai. Accepted only into Mankatha's official account at Peoples Bank." ogImage="hero-imgb1">
+  <PageHero
+    crumbs={[['Get involved', '/get-involved'], ['Support']]}
+    eyebrow="Support" icon="heart"
+    title="Support the"
+    accent="Valvai mission."
+    lead="Your contribution helps turn collective goodwill into lasting assets and opportunity for Valvettithurai."
+    chips={['Official bank account only', 'Every contribution recorded']}
+    image="hero-imgb1"
+    imageAlt="Hands holding a young seedling"
+  >
+    <div class="btn-row mt-2"><a href="#pledge" class="btn btn-primary">Make a pledge <Icon name="arrow" class="arrow" /></a></div>
+  </PageHero>
+
+  <section class="container section">
+    <SectionHead eyebrow="Why your support matters" icon="heart" title="Goodwill that lasts" accent="for generations." lead="Your support helps build a self-sufficient Valvettithurai where everyone can thrive." center />
+    <div class="grid g3">
+      {[
+        ['home', 'Assets for the community', 'Land and buildings held as long-term collective assets of Valvettithurai.'],
+        ['factory', 'Productive industries', 'Farming and local production that create lasting income and jobs.'],
+        ['users', 'Social development', 'Company profits support registered NGOs doing social work in Valvettithurai.'],
+      ].map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${i * 0.08}s`}><div class="icon-badge"><Icon name={ic} /></div><h3>{t}</h3><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel how">
+      <h2 class="reveal">How it <span class="accent">works</span></h2>
+      <ol class="how-steps">
+        {[
+          ['Send your pledge', 'Fill in the form below with the amount you’d like to give.'],
+          ['We contact you', 'We reply personally with the official company bank details and confirm everything with you.'],
+          ['Recorded and reported', 'Your contribution goes into the corporate account and is included in our reports to members.'],
+        ].map(([t, d], i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}><span class="n">{i + 1}</span><div><h3>{t}</h3><p class="muted">{d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" id="pledge">
+    <div class="split split-5-7 split-top">
+      <div class="reveal">
+        <div class="promise">
+          <div class="icon-badge"><Icon name="shield" /></div>
+          <h3>Our safety promise</h3>
+          <p>We accept contributions <strong>only</strong> into our official corporate account at <strong>{site.bank}</strong>. No employee or manager may accept money personally. If anyone asks you to pay into a personal account, please don’t. Contact us first on <a href={site.phoneHref}>{site.phone}</a>.</p>
+        </div>
+        <div class="notice mt-2">
+          <Icon name="alert" />
+          <div>
+            <p><strong>Please note:</strong> Mankatha is a private limited company, not a registered charity. Contributions are not charitable donations, and they do not give you shares in the company.</p>
+            <p class="mt-1"><a href="/participate/shareholders">Want to own shares instead? →</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel form-panel reveal">
+        <h2 class="form-title">Make a pledge</h2>
+        <p class="muted">We’ll reply with the official bank details and confirm your contribution personally.</p>
+        <FormShell endpoint={endpoints.contact} kind="pledge" submit="Send my pledge" successTitle="Thank you for your pledge" successText="We’ll reply soon with the official bank details. Please don’t send money until you hear from us.">
+          <fieldset>
+            <legend>Choose your amount</legend>
+            <div class="pills">{amounts.map((a) => <label class="pill"><input type="radio" name="Amount" value={a === 'Other' ? 'Other' : `Rs. ${a}`} checked={a === '10,000'} /><span>{a === 'Other' ? 'Other' : `Rs. ${a}`}</span></label>)}</div>
+          </fieldset>
+          <div class="field full" data-other-amount hidden>
+            <label for="other-amount">Other amount (Rs.)</label>
+            <input id="other-amount" name="OtherAmount" type="number" min="1" step="1" inputmode="numeric" />
+          </div>
+          <Field name="Name" label="Your name" required autocomplete="name" />
+          <Field name="Email" label="Email address" type="email" required autocomplete="email" />
+          <Field name="PhoneNumber" label="Phone / WhatsApp" type="tel" autocomplete="tel" />
+          <Field name="Country" label="Country of residence" autocomplete="country-name" />
+          <Field name="Message" label="A note for us (optional)" textarea maxlength={500} />
+        </FormShell>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .how { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .how h2 { margin-bottom: 2rem; }
+  .how-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .how-steps li { display: flex; gap: 1rem; }
+  .n { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 500; }
+  .how-steps h3 { margin-bottom: .4rem; }
+  .promise { background: var(--ink); color: #dfe6df; border-radius: var(--radius-lg); padding: 2rem; }
+  .promise h3 { color: #fff; margin-bottom: .75rem; }
+  .promise .icon-badge { background: rgb(159 220 245 / 18%); color: var(--lime); }
+  .promise a { color: var(--lime); }
+  .notice a { color: var(--green); font-weight: 500; }
+  .notice p { margin: 0; }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  .form-title { font-size: 2rem; margin-bottom: .5rem; }
+  .field[hidden] { display: none; }
+  @media (max-width: 960px) { .how-steps { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { portrait, photo } from '../../lib/img';
+import { team } from '../../data/site';
+---
+<Base title="Our people | The team behind Mankatha" description="Meet the coordinators, finance professionals and community members who lead Mankatha's work in Valvettithurai.">
+  <PageHero
+    crumbs={[['About', '/about'], ['Our people']]}
+    eyebrow="Our people" icon="users"
+    title="The people"
+    accent="behind Mankatha."
+    lead="Mankatha is run by people who call Valvettithurai home, at home and abroad, who give their time and professional skills to the community."
+    image="gallery-img6"
+    imageAlt="Mankatha team members at the Valvettithurai office"
+  />
+
+  <section class="container section">
+    <SectionHead eyebrow="The team" title="Meet the" accent="team" />
+    <div class="team">
+      {team.map((p, i) => (
+        <article class="person reveal" style={`--d:${(i % 4) * 0.08}s`}>
+          <div class="person-img"><Image src={portrait(p.img)} alt={`Portrait of ${p.name}`} widths={[300, 500]} sizes="(max-width: 620px) 50vw, 25vw" /></div>
+          <div class="person-body">
+            <h3>{p.name}</h3>
+            {p.role && <span class="status status-open">{p.role}</span>}
+            {p.creds && <p class="muted">{p.creds}</p>}
+          </div>
+        </article>
+      ))}
+      <a href="/careers" class="person join reveal">
+        <div class="icon-badge"><Icon name="plus" /></div>
+        <h3>Join the team</h3>
+        <p>We’re always looking for committed people, as staff, volunteers or Directors.</p>
+        <span class="link-arrow">Careers <Icon name="arrow" /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <figure class="group reveal">
+      <Image src={photo('gallery-img5')} alt="Mankatha members meeting together" widths={[800, 1400]} sizes="100vw" />
+      <figcaption>Local and diaspora members of Valvai, planning together.</figcaption>
+    </figure>
+  </section>
+</Base>
+
+<style>
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .person { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .person-img { aspect-ratio: 4/4.4; overflow: hidden; background: var(--surface-2); }
+  .person-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s var(--ease); }
+  .person:hover .person-img :global(img) { transform: scale(1.04); }
+  .person-body { padding: 1.25rem; }
+  .person-body h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .person-body p { font-size: .85rem; margin: .6rem 0 0; line-height: 1.5; }
+  .join { background: var(--lime); border: 0; padding: 1.75rem; display: flex; flex-direction: column; text-decoration: none; }
+  .join .icon-badge { background: rgb(255 255 255 / 60%); }
+  .join p { color: var(--ink-2); font-size: .95rem; }
+  .join .link-arrow { margin-top: auto; }
+  .group { margin: 0; border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+  .group :global(img) { width: 100%; max-height: 560px; object-fit: cover; }
+  .group figcaption { position: absolute; left: 1.25rem; bottom: 1.25rem; background: rgb(255 255 255 / 92%); padding: .5rem 1rem; border-radius: 999px; font-size: .9rem; }
+  @media (max-width: 960px) { .team { grid-template-columns: repeat(2, 1fr); } }
+</style>

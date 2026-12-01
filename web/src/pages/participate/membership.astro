@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="Permanent Basic Members | Mankatha" description="Permanent Basic Members are Valvai residents and diaspora who backed Mankatha early, with a contribution of at least Rs. 5,000.">
+  <PageHero
+    crumbs={[['Participate', '/participate'], ['Permanent members']]}
+    eyebrow="Participate · Membership" icon="star"
+    title="Permanent"
+    accent="Basic Members."
+    lead="The people who believed in Mankatha from the start."
+    image="gallery-img3"
+    imageAlt="Members walking the land"
+  />
+
+  <section class="container section">
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="icon-badge"><Icon name="users" /></div>
+        <h3>Who they are</h3>
+        <p class="muted">Valvai residents, local and diaspora, who joined on or before <strong>31 December 2025</strong> with a contribution of at least <strong>Rs. 5,000</strong>.</p>
+      </div>
+      <div class="card reveal" style="--d:.08s">
+        <div class="icon-badge"><Icon name="heart" /></div>
+        <h3>Why we honour them</h3>
+        <p class="muted">They supported the company beyond any expectation of profit, and we honour that commitment permanently.</p>
+      </div>
+      <div class="card reveal" style="--d:.16s">
+        <div class="icon-badge"><Icon name="star" /></div>
+        <h3>Priority for leadership</h3>
+        <p class="muted">When Executive Committee places open, Permanent Basic Members are considered right after registered shareholders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel-dark closed reveal">
+      <div>
+        <span class="eyebrow"><Icon name="calendar" /> Membership status</span>
+        <h2>The founding membership closed on <span class="lime">31 December 2025.</span></h2>
+        <p class="lead mt-1">Thank you to everyone who joined. If you’d like to take part now, you can become a shareholder, partner or volunteer.</p>
+      </div>
+      <a href="/participate" class="btn btn-lime">Other ways to take part <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .closed { padding: clamp(2rem, 5vw, 4rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .closed h2 { color: #fff; max-width: 20ch; }
+  .lime { color: var(--lime); }
+</style>

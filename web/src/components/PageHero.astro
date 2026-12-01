@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/img';
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;          // highlighted word(s) appended to the title
+  lead?: string;
+  image?: string;
+  imageAlt?: string;
+  chips?: string[];
+  crumbs?: [string, string?][]; // [label, href]
+  status?: { label: string; kind: 'operating' | 'prepared' | 'discussion' | 'open' };
+  icon?: string;
+}
+const { eyebrow, title, accent, lead, image, imageAlt = '', chips = [], crumbs = [], status, icon = 'leaf' } = Astro.props;
+// Each page gets its own pair of soft colour blobs, picked from its URL so it stays stable between builds.
+const palettes = [['b-lime', 'b-sun'], ['b-sky', 'b-lime'], ['b-sun', 'b-berry'], ['b-berry', 'b-sky'], ['b-lime', 'b-sky']];
+const seed = [...Astro.url.pathname].reduce((n, c) => n + c.charCodeAt(0), 0);
+const [b1, b2] = palettes[seed % palettes.length];
+---
+<section class="container">
+  <div class:list={['ph panel has-blobs', { 'ph-noimg': !image }]}>
+    <div class="blobs" aria-hidden="true">
+      <span class:list={['blob', b1]} style="--s:380px;left:-140px;top:-160px;--t:17s"></span>
+      <span class:list={['blob', b2]} style="--s:280px;left:18%;bottom:-170px;--t:22s"></span>
+    </div>
+    <div class="ph-text enter">
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href="/">Home</a>
+          {crumbs.map(([l, h]) => (<><span aria-hidden="true">/</span>{h ? <a href={h}>{l}</a> : <span aria-current="page">{l}</span>}</>))}
+        </nav>
+      )}
+      <div class="ph-tags">
+        <span class="eyebrow"><Icon name={icon} /> {eyebrow}</span>
+        {status && <span class={`status status-${status.kind}`}>{status.label}</span>}
+      </div>
+      <h1>{title}{accent && <> <span class="accent">{accent}</span></>}</h1>
+      {lead && <p class="lead mt-2">{lead}</p>}
+      {chips.length > 0 && <div class="chips mt-2">{chips.map((c) => <span class="chip"><Icon name="check" /> {c}</span>)}</div>}
+      <slot />
+    </div>
+    {image && (
+      <div class="ph-img">
+        <Image class="kenburns enter-img" src={photo(image)} alt={imageAlt} widths={[600, 900, 1300]} sizes="(max-width: 960px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .ph { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 460px; overflow: hidden; position: relative; }
+  .ph-noimg { grid-template-columns: 1fr; min-height: 0; }
+  .ph-text { padding: clamp(2rem, 5vw, 4.5rem); align-self: center; position: relative; z-index: 1; }
+  .ph-noimg .ph-text { max-width: 900px; }
+  .ph-tags { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .ph-tags .eyebrow { margin-bottom: 0; }
+  .ph-tags { margin-bottom: 1.25rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--green); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .ph-img { position: relative; min-height: 300px; overflow: hidden; }
+  .ph-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph-img::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(90deg, var(--surface) 0%, rgb(255 255 255 / 0%) 100%); z-index: 1; }
+  @media (max-width: 960px) {
+    .ph { grid-template-columns: 1fr; }
+    .ph-img { min-height: 260px; order: -1; }
+    .ph-img::before { inset: auto 0 0 0; width: 100%; height: 45%; background: linear-gradient(0deg, var(--surface) 0%, rgb(255 255 255 / 0%) 100%); }
+  }
+</style>

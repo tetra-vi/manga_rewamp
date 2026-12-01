@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const groups = [
+  {
+    id: 'shares', title: 'Shares and investing', icon: 'chart', items: [
+      { q: 'When can I apply to become a shareholder?', a: '<p>New shareholder requests are confirmed between 1 January and 31 March each year. You’re welcome to enquire at any time.</p>' },
+      { q: 'How much does a share cost, and how many can I hold?', a: '<p>Each share is Rs. 5,000. One person can hold up to 20 shares (Rs. 100,000).</p>' },
+      { q: 'Why is there a limit?', a: '<p>To keep ownership equal. With 50 shareholders holding 20 shares each, every owner has the same voice: one person, one vote.</p>' },
+      { q: 'Can people living abroad join?', a: '<p>Yes. 40% of shares (400 shares, 20 places) are set aside for foreign citizens. The other 60% (600 shares, 30 places) are for Sri Lankan and dual citizens.</p>' },
+      { q: 'How are profits shared?', a: '<p>Profits are split between dividends for shareholders (in proportion to investment), reinvestment in new land and industries, and contributions to registered NGOs working in Valvettithurai.</p>' },
+      { q: 'Is there a joining incentive?', a: '<p>Yes. The company announces the incentive amount for new shareholders every year. <a href="/contact">Ask us</a> for this year’s details.</p>' },
+    ],
+  },
+  {
+    id: 'company', title: 'The company', icon: 'home', items: [
+      { q: 'What is Mankatha?', a: `<p>${site.legalName} is a private limited company registered in Sri Lanka on ${site.registered} (Reg. No. ${site.regNo}). It brings Valvettithurai residents and the diaspora together to invest in land and productive industries for the town’s long-term benefit.</p>` },
+      { q: 'Is Mankatha a charity?', a: '<p>No. It is a private limited company that puts social responsibility at its core. Part of its profits goes to registered NGOs doing development work in Valvettithurai.</p>' },
+      { q: 'Who runs the company?', a: '<p>An Administrative Steering Committee, an Executive Committee of 12 founding Company Promoters, and a Board of up to 8 Directors. See our <a href="/about/governance">governance page</a>.</p>' },
+      { q: 'Where is the land?', a: '<p>Five acres near the coast of Valvettithurai, Jaffna, registered in the company’s name.</p>' },
+      { q: 'What is the company doing right now?', a: '<p>Cultivation is under way: 450+ fruit trees, plus coconut, teak, areca nut and banana. Poultry facilities for 1,000–2,000 birds are ready, and several other ventures are ready to start with partners. See <a href="/farm">The Farm</a>.</p>' },
+      { q: 'Why the name “Mankatha”?', a: '<p>It honours the coastal heritage of Valvettithurai and the commander Varunakulathan. <a href="/about/heritage">Read the story</a>.</p>' },
+    ],
+  },
+  {
+    id: 'money', title: 'Money and safety', icon: 'shield', items: [
+      { q: 'Where does my money go?', a: `<p>Only into the official corporate bank account at ${site.bank}. At least two authorised people oversee every transaction.</p>` },
+      { q: 'Someone asked me to pay them personally. What should I do?', a: `<p>Don’t pay. No employee or manager may accept money personally. Call us on <a href="${site.phoneHref}">${site.phone}</a> or email <a href="mailto:${site.email}">${site.email}</a> straight away.</p>` },
+      { q: 'Can I see the company’s accounts?', a: '<p>Shareholders receive regular financial disclosures and are invited to the AGM. Other documents are on our <a href="/transparency">Transparency page</a> or available on request.</p>' },
+      { q: 'Is a contribution the same as buying shares?', a: '<p>No. Mankatha is not a registered charity, so contributions are not charitable donations, and a contribution does not give you shares. To own shares, see <a href="/participate/shareholders">Become a shareholder</a>.</p>' },
+    ],
+  },
+  {
+    id: 'involved', title: 'Getting involved', icon: 'hand', items: [
+      { q: 'What other ways can I take part?', a: '<p>As an Asset Back Guarantee investor, a Joint Venture partner, a Products &amp; Service Delivery partner, a volunteer, a team member, or by pledging support. See <a href="/participate">Participate</a>.</p>' },
+      { q: 'Can I volunteer from abroad?', a: '<p>Yes. Many skills, such as finance, legal, tech, design, translation and outreach, can be shared remotely. See <a href="/volunteer">Volunteer</a>.</p>' },
+      { q: 'Can I visit the farm?', a: '<p>We’d love to show you around. <a href="/contact">Contact us</a> to arrange a visit.</p>' },
+    ],
+  },
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a.replace(/<[^>]+>/g, '') } })),
+};
+---
+<Base title="FAQ | Shares, safety & taking part | Mankatha" description="Answers to common questions about Mankatha's shares, who can join, how money is handled, and the ways to take part." jsonLd={ld}>
+  <PageHero
+    crumbs={[['FAQ']]}
+    eyebrow="FAQ" icon="lightbulb"
+    title="Questions,"
+    accent="answered."
+    lead={`Can’t find what you’re looking for? Call or WhatsApp us on ${site.phone}.`}
+  >
+    <nav class="jump mt-2" aria-label="FAQ sections">
+      {groups.map((g) => <a href={`#${g.id}`} class="chip"><Icon name={g.icon} /> {g.title}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="container section">
+    {groups.map((g) => (
+      <div class="group" id={g.id}>
+        <div class="g-head reveal"><div class="icon-badge"><Icon name={g.icon} /></div><h2>{g.title}</h2></div>
+        <Faq items={g.items} />
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .jump a { text-decoration: none; }
+  .jump a:hover { border-color: var(--green); }
+  .group { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+  .group:first-child { border-top: 0; padding-top: 0; }
+  .g-head { position: sticky; top: 100px; align-self: start; }
+  .g-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  @media (max-width: 960px) { .group { grid-template-columns: 1fr; gap: 1rem; } .g-head { position: static; } }
+</style>

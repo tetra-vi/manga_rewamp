@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/img';
+
+const phases = [
+  { k: 'Phase 1', t: 'Infrastructure', img: 'farming1', list: ['Land cleared and improved', 'Boundary fencing', 'Water distribution system', 'Electricity connection', 'Office built', 'Staff quarters built'] },
+  { k: 'Phase 2', t: 'Bringing the land back to life', img: 'farming11', list: ['Coconut trees fertilised', 'Palmyra trees cleaned', 'Two wells renovated', '450+ fruit trees planted', 'Teak, coconut, areca nut and banana planted'] },
+  { k: 'Phase 3', t: 'Cultivation and pilots', img: 'farming7', list: ['Machinery for land preparation', 'Micro-irrigation system', 'Small-scale model farm', 'Free-range poultry pilot with 50 chicks'] },
+  { k: 'Phase 4', t: 'Scaling up', img: 'farming9', list: ['Expansion across about 60,000 sq ft', 'Two sheds: 60 × 20 ft and 60 × 15 ft', 'Capacity for 1,000–2,000 chickens', 'Protected grazing fences'] },
+];
+const ready = ['Free-range poultry (1,000–2,000 birds)', 'Pig farm', 'Broiler chicken farm', 'Livestock and poultry feed production', 'Modern agriculture', 'Bulk coconut procurement', 'Coconut and sesame oil production'];
+const next = ['More investment in land and productive industries', 'Growing to the full 50 shareholders (60% Sri Lankan or dual, 40% foreign)', 'Equal ownership: 20 shares each, one person, one vote', 'Reinvesting profits into new property and industry', 'More support for registered NGOs serving Valvettithurai', 'Exploring a “Society Trusted Organization” to hold assets as community property'];
+---
+<Base title="Our journey | From an idea to a working farm | Mankatha" description="How Mankatha went from a community discussion to a registered company with five acres, 450+ fruit trees and poultry facilities in Valvettithurai.">
+  <PageHero
+    crumbs={[['About', '/about'], ['Our journey']]}
+    eyebrow="Our journey" icon="sprout"
+    title="From a dream"
+    accent="to the ground."
+    lead="What began as a community conversation is now a registered company with land, infrastructure and working farms."
+    image="farming11"
+    imageAlt="Farmer tending young plants"
+  />
+
+  <section class="container section">
+    <div class="milestones">
+      {[
+        ['The idea', 'Our first dream', 'It started in a public WhatsApp forum. People who cared about Valvettithurai began talking about how to invest together for the town: turn voluntary goodwill into a properly regulated company that pools capital into land and industry, and shares the profits fairly.'],
+        ['19 May 2024', 'The dream comes true', 'MANKATHA PVT LTD was registered under the Companies Act of Sri Lanka (PV00301318), with 1,000 shares at Rs. 5,000 each, an Executive Committee of 12 Company Promoters, and a dedicated corporate bank account at Peoples Bank, Valvettithurai.'],
+        ['Within two months', 'Land in our name', 'Five acres, valued at about Rs. 20 million, were bought and registered in the company’s name. Our investors’ capital became a secure, permanent asset.'],
+      ].map(([k, t, d], i) => (
+        <div class="ms reveal" style={`--d:${i * 0.1}s`}>
+          <span class="status status-open">{k}</span>
+          <h3>{t}</h3>
+          <p class="muted">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <SectionHead eyebrow="Four phases" icon="chart" title="Building it," accent="step by step" />
+    <ol class="phases">
+      {phases.map((p, i) => (
+        <li class="phase reveal">
+          <div class="phase-img"><Image src={photo(p.img)} alt="" widths={[400, 700]} sizes="(max-width: 960px) 90vw, 30vw" /></div>
+          <div class="phase-body">
+            <span class="phase-k">{p.k}</span>
+            <h3>{p.t}</h3>
+            <ul class="check-list mt-1">{p.list.map((l) => <li><span>{l}</span></li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container section">
+    <div class="panel-dark now">
+      <div class="reveal">
+        <span class="eyebrow"><Icon name="sun" /> Where we are now</span>
+        <h2>Ready to start, <span class="lime">ready to grow.</span></h2>
+        <p class="lead mt-1">The five-acre site is ready to start new ventures straight away, in partnership with new investors.</p>
+        <p class="explore"><strong>Exploring next:</strong> vacuum-packed value-added products, in early discussion and technical research.</p>
+        <a href="/farm/opportunities" class="btn btn-lime mt-1">See the opportunities <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <ul class="check-list reveal">{ready.map((r) => <li><span>{r}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="split split-top">
+      <SectionHead eyebrow="What's next" icon="arrow" title="Structured growth," accent="social purpose." lead="Where we’re heading over the coming years.">
+        <a href="/updates" class="btn btn-ghost mt-2">Follow our progress <Icon name="arrow" class="arrow" /></a>
+      </SectionHead>
+      <ol class="num-list reveal">{next.map((n) => <li><span>{n}</span></li>)}</ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .ms { background: var(--surface); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--line); }
+  .ms h3 { margin: 1rem 0 .6rem; }
+  .phases { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  .phase { display: grid; grid-template-columns: 340px 1fr; background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
+  .phase:nth-child(even) { grid-template-columns: 1fr 340px; }
+  .phase:nth-child(even) .phase-img { order: 2; }
+  .phase-img { min-height: 240px; position: relative; }
+  .phase-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .phase-body { padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .phase-body .check-list { grid-template-columns: 1fr 1fr; }
+  .phase-k { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+  .phase h3 { font-size: 1.6rem; margin-top: .4rem; }
+  .now { padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .now h2 { color: #fff; }
+  .lime { color: var(--lime); }
+  .explore { color: #b9c4bb; font-size: .95rem; }
+  .explore strong { color: #fff; }
+  @media (max-width: 960px) {
+    .milestones { grid-template-columns: 1fr; }
+    .phase, .phase:nth-child(even) { grid-template-columns: 1fr; }
+    .phase:nth-child(even) .phase-img { order: 0; }
+    .now { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) { .phase-body .check-list { grid-template-columns: 1fr; } }
+</style>

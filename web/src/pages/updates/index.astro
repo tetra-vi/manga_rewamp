@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/img';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('updates')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const cats = ['All', ...new Set(posts.map((p) => p.data.category))];
+---
+<Base title="Updates | News from the farm | Mankatha" description="Progress reports, announcements and stories from Mankatha's community farm in Valvettithurai.">
+  <PageHero
+    crumbs={[['Updates']]}
+    eyebrow="Updates" icon="sprout"
+    title="News from"
+    accent="the farm."
+    lead="What’s happening on the land, in the company and in the community, in our own words."
+  />
+
+  <section class="container section">
+    <div class="filters" data-filter-group="posts" role="group" aria-label="Filter updates">
+      {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+    </div>
+    <div class="posts" id="posts">
+      {posts.map((p, i) => (
+        <a href={`/updates/${p.id}`} class:list={['post reveal', { feature: i === 0 }]} data-cat={p.data.category}>
+          <div class="post-img"><Image src={photo(p.data.cover)} alt="" widths={[500, 900]} sizes="(max-width: 960px) 100vw, 50vw" /></div>
+          <div class="post-body">
+            <div class="meta"><span class="status status-open">{p.data.category}</span><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></div>
+            <h2>{p.data.title}</h2>
+            <p class="muted">{p.data.summary}</p>
+            <span class="link-arrow">Read more <Icon name="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="stay reveal">
+      <div>
+        <h2>Want updates on WhatsApp?</h2>
+        <p>Message us and we’ll keep you posted on progress and shareholder announcements.</p>
+      </div>
+      <a href={site.whatsapp} class="btn btn-dark" target="_blank" rel="noopener"><Icon name="whatsapp" /> Message us on WhatsApp</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .filters button { font: inherit; font-size: .9rem; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .post { background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; border: 1px solid var(--line); transition: box-shadow .3s, transform .3s var(--ease); }
+  .post:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .post.feature { grid-column: 1 / -1; flex-direction: row; }
+  .post-img { aspect-ratio: 16/10; overflow: hidden; }
+  .feature .post-img { flex: 1.1; aspect-ratio: auto; min-height: 340px; }
+  .post-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .post-body { padding: clamp(1.5rem, 3vw, 2.5rem); flex: 1; display: flex; flex-direction: column; }
+  .meta { display: flex; gap: .8rem; align-items: center; font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+  .post h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin-bottom: .75rem; }
+  .post .link-arrow { margin-top: auto; }
+  .post[hidden] { display: none; }
+  .stay { background: var(--lime); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .stay h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .5rem; }
+  .stay p { margin: 0; color: var(--ink-2); }
+  @media (max-width: 960px) { .posts { grid-template-columns: 1fr; } .post.feature { flex-direction: column; } .feature .post-img { min-height: 240px; } }
+</style>

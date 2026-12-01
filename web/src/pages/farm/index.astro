@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import Icon from '../../components/Icon.astro';
+import { photo } from '../../lib/img';
+import { gallery } from '../../data/site';
+
+const infra = [['fence', 'Boundary fencing'], ['water', 'Water distribution'], ['zap', 'Electricity'], ['water', 'Two renovated wells'], ['sprout', 'Micro-irrigation'], ['home', 'Office'], ['home', 'Staff quarters'], ['egg', 'Two poultry sheds']];
+const acts = [
+  { img: 'farming12', status: ['Operating', 'operating'], title: 'Cultivation', text: 'Fruit trees, coconut and seasonal crops, watered by micro-irrigation, plus a small model farm.', href: '/farm/cultivation' },
+  { img: 'farming7', status: ['Prepared', 'prepared'], title: 'Poultry', text: 'Two purpose-built sheds with room for 1,000–2,000 free-range birds, after a successful pilot.', href: '/farm/poultry' },
+  { img: 'farming3', status: ['Open to partners', 'open'], title: 'New ventures', text: 'Livestock, feed production, coconut and sesame oil: ready to start with the right partners.', href: '/farm/opportunities' },
+];
+const farmPhotos = gallery.filter((g) => g.cat === 'Farming').slice(0, 8);
+---
+<Base title="The Farm | Five acres in Valvettithurai | Mankatha" description="Mankatha's five-acre site in Valvettithurai: 450+ fruit trees, full infrastructure, poultry sheds and new ventures ready to start with partners.">
+  <PageHero
+    crumbs={[['The Farm']]}
+    eyebrow="The Farm" icon="sprout"
+    title="What we grow"
+    accent="and build."
+    lead="Five acres near the Valvettithurai coast, owned by the community and run as a transparent company. This is where shared investment becomes something you can walk through."
+    chips={['5 acres', 'Operating since 2024', 'Open to partners']}
+    image="farming10"
+    imageAlt="Aerial view of green farmland at sunset"
+  />
+
+  <section class="container section">
+    <div class="glance">
+      {[['5', 'acres', 'Bought for about Rs. 20 million and registered in the company’s name.'], ['450+', 'fruit trees', 'Alongside coconut, palmyra, teak, areca nut and banana.'], ['2,000', 'bird capacity', 'Two poultry sheds with protected grazing fences.']].map(([v, u, d], i) => (
+        <div class="g-item reveal" style={`--d:${i * 0.08}s`}>
+          <div class="g-v"><span data-count>{v}</span> <small>{u}</small></div>
+          <p class="muted">{d}</p>
+        </div>
+      ))}
+    </div>
+    <div class="infra panel mt-2 reveal">
+      <h3>Infrastructure in place</h3>
+      <ul>{infra.map(([ic, l]) => <li><Icon name={ic} size={20} /> {l}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <SectionHead eyebrow="On the land" icon="leaf" title="What's happening" accent="on the land" lead="We label every activity honestly: what’s running today, what’s ready to start, and what we’re still exploring." />
+    <div class="grid g3">
+      {acts.map((a, i) => (
+        <a href={a.href} class="act card-link reveal" style={`--d:${i * 0.1}s`}>
+          <div class="act-img"><Image src={photo(a.img)} alt="" widths={[400, 700]} sizes="(max-width: 620px) 90vw, 33vw" /></div>
+          <div class="act-body">
+            <span class={`status status-${a.status[1]}`}>{a.status[0]}</span>
+            <h3>{a.title}</h3>
+            <p class="muted">{a.text}</p>
+            <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <div class="why-img reveal"><Image src={photo('farming13')} alt="Farmer walking through a field" widths={[600, 1000]} sizes="(max-width: 960px) 100vw, 50vw" /></div>
+      <div class="reveal">
+        <SectionHead eyebrow="Why it matters" icon="heart" title="Every tree is a" accent="shared asset." />
+        <p class="lead">Every tree planted and every shed built is a permanent asset owned by the Valvai community. As the farm earns, profits are shared with members, reinvested in new ventures, and used to support development work in Valvettithurai.</p>
+        <div class="btn-row mt-2">
+          <a href="/participate/partners" class="btn btn-primary">Partner with us <Icon name="arrow" class="arrow" /></a>
+          <a href="/contact" class="btn btn-ghost">Arrange a visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="row-head">
+      <SectionHead eyebrow="From the farm" icon="camera" title="Life on" accent="the land" />
+      <a href="/gallery" class="btn btn-ghost">Full gallery <Icon name="arrow" class="arrow" /></a>
+    </div>
+    <GalleryGrid items={farmPhotos} group="farm" />
+  </section>
+</Base>
+
+<style>
+  .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .g-item { background: var(--surface); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--line); }
+  .g-v { font-size: clamp(2.4rem, 4vw, 3.4rem); color: var(--green-2); letter-spacing: -.03em; line-height: 1.1; margin-bottom: .6rem; }
+  .g-v small { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+  .infra { padding: 2rem; display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: center; }
+  .infra ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .infra li { display: inline-flex; align-items: center; gap: .5rem; background: var(--bg); padding: .55rem 1rem; border-radius: 999px; font-size: .92rem; }
+  .infra li :global(svg) { color: var(--green); }
+  .act { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .act-img { aspect-ratio: 4/3; overflow: hidden; }
+  .act-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .act:hover .act-img :global(img) { transform: scale(1.05); }
+  .act-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .act-body h3 { margin: .9rem 0 .5rem; }
+  .act-body .link-arrow { margin-top: auto; }
+  .why-img { border-radius: var(--radius-lg); overflow: hidden; }
+  .why-img :global(img) { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
+  .row-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+  .row-head > .btn { margin-bottom: 2rem; }
+  @media (max-width: 960px) { .glance { grid-template-columns: 1fr; } .infra { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { photo } from '../lib/img';
+import { gallery, site } from '../data/site';
+const cats = ['All', 'Farming', 'Fishing', 'Community'];
+---
+<Base title="Gallery | Life on the land and by the sea | Mankatha" description="Photos and video from Mankatha's farm and the Valvettithurai community: farming, fishing and events." ogImage="farming5">
+  <PageHero
+    crumbs={[['Gallery']]}
+    eyebrow="Gallery" icon="camera"
+    title="Real work,"
+    accent="real people."
+    lead="Farming the land and living by the sea: everyday life in Valvettithurai, captured on the ground."
+  />
+
+  <section class="container section-tight">
+    <button class="video reveal" data-video={site.youtubeId} aria-label="Play video: Watch our story">
+      <Image src={photo('farming5')} alt="" widths={[800, 1400]} sizes="100vw" />
+      <span class="video-inner"><span class="play-btn"><Icon name="play" size={22} /></span><span><strong>Watch our story</strong><br /><small>Video · Mankatha, Valvettithurai</small></span></span>
+    </button>
+  </section>
+
+  <section class="container section-tight">
+    <div class="filters" data-filter-group="gal" role="group" aria-label="Filter photos">
+      {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+    </div>
+    <GalleryGrid items={gallery} id="gal" group="gallery" />
+    <p class="muted center mt-3">Have photos of Mankatha or Valvettithurai to share? Send them to <a href={`mailto:${site.email}`}>{site.email}</a> and tell us who took them.</p>
+  </section>
+</Base>
+
+<style>
+  .video { position: relative; display: block; width: 100%; border: 0; padding: 0; border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; aspect-ratio: 21/8; background: var(--ink); }
+  .video :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .8s var(--ease), opacity .4s; }
+  .video:hover :global(img) { transform: scale(1.03); opacity: .7; }
+  .video-inner { position: absolute; left: clamp(1.5rem, 4vw, 3rem); bottom: clamp(1.5rem, 4vw, 3rem); display: flex; gap: 1rem; align-items: center; color: #fff; text-align: left; font: inherit; }
+  .video-inner strong { font-size: 1.4rem; font-weight: 400; }
+  .play-btn { width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 10px rgb(255 255 255 / 25%); }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .filters button { font: inherit; font-size: .9rem; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .center a { color: var(--green); }
+  @media (max-width: 620px) { .video { aspect-ratio: 4/3; } }
+</style>

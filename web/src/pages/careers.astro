@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import FormShell from '../components/FormShell.astro';
+import Field from '../components/Field.astro';
+import { endpoints } from '../data/site';
+const why = [
+  ['heart', 'Real community impact', 'Your work directly drives social value and economic growth in Valvettithurai.'],
+  ['book', 'Keep learning', 'Build your skills through hands-on experience and professional development.'],
+  ['users', 'Like-minded people', 'Work alongside people dedicated to making a positive difference.'],
+  ['shield', 'Trust and leadership', 'Help build community trust, unity and leadership.'],
+  ['sprout', 'Grow with us', 'Build your career in an organisation that values your contribution.'],
+  ['star', 'A clear mission', 'Every role connects to one goal: lasting prosperity for Valvai.'],
+];
+const areas = ['Agriculture', 'Poultry & livestock', 'Production', 'Administration & finance', 'Directorship', 'Other'];
+---
+<Base title="Careers | Work that matters at home | Mankatha" description="Join Mankatha's team in Valvettithurai in agriculture, poultry, production or administration, or apply to serve as a Director. Open applications welcome." ogImage="career-img">
+  <PageHero
+    crumbs={[['Get involved', '/get-involved'], ['Careers']]}
+    eyebrow="Careers" icon="briefcase"
+    title="Grow your career,"
+    accent="grow Valvai."
+    lead="Join a community company building land, farms and local industry in Valvettithurai, and see the difference your work makes."
+    chips={['Open applications', 'Valvettithurai, Jaffna']}
+    image="career-img"
+    imageAlt="Sunrise over green fields"
+  >
+    <div class="btn-row mt-2"><a href="#apply" class="btn btn-primary">Apply now <Icon name="arrow" class="arrow" /></a></div>
+  </PageHero>
+
+  <section class="container section">
+    <SectionHead eyebrow="Why work with us" icon="star" title="Work that matters" accent="at home." lead="We’re building a self-sufficient, thriving Valvettithurai, and that depends on talented, committed people." />
+    <div class="grid g3">
+      {why.map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${(i % 3) * 0.08}s`}><div class="icon-badge"><Icon name={ic} /></div><h3>{t}</h3><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="director reveal">
+      <div>
+        <span class="eyebrow"><Icon name="briefcase" /> Leadership opportunity</span>
+        <h2>Serve as a Director</h2>
+        <p class="mt-1">Up to eight Directors guide Mankatha’s strategy and protect its assets. We give priority to qualified people from Valvettithurai who are <strong>outside</strong> the shareholder network, to keep our governance independent. Positions may be voluntary or paid.</p>
+        <a href="/about/governance" class="link-arrow mt-1">Read about governance <Icon name="arrow" /></a>
+      </div>
+      <div>
+        <h3>We look for</h3>
+        <ul class="check-list mt-1">
+          <li><span>Competence, integrity and commitment</span></li>
+          <li><span>Alignment with our goals and constitution</span></li>
+          <li><span>A firm commitment to legal compliance and transparency</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="apply">
+    <div class="split split-5-7 split-top">
+      <div class="reveal">
+        <SectionHead eyebrow="Apply" icon="file" title="Join" accent="the team" lead="We don’t have specific vacancies right now, but we’re always glad to hear from good people. There’s no closing date: we keep applications on file and contact you when a suitable role opens." />
+      </div>
+      <div class="panel form-panel reveal">
+        <FormShell endpoint={endpoints.careers} kind="careers" submit="Send application" successTitle="Application received" successText="Thank you for your interest in Mankatha. We’ll keep your application on file and contact you if a suitable role opens.">
+          <fieldset>
+            <legend>Area of interest</legend>
+            <div class="pills">{areas.map((a, i) => <label class="pill"><input type="radio" name="Area" value={a} checked={i === 0} /><span>{a}</span></label>)}</div>
+          </fieldset>
+          <Field name="Name" label="Your name" required autocomplete="name" />
+          <Field name="Email" label="Email address" type="email" required autocomplete="email" />
+          <Field name="PhoneNumber" label="Phone / WhatsApp" type="tel" autocomplete="tel" />
+          <Field name="Address" label="Town / country" />
+          <Field name="Message" label="What can you bring to the team?" textarea required maxlength={1000} />
+        </FormShell>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .director { background: var(--lime); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; }
+  .director .eyebrow { background: rgb(255 255 255 / 55%); }
+  .director p { color: var(--ink-2); }
+  .director .check-list li::before { background-color: rgb(255 255 255 / 60%); }
+  .form-panel { padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); }
+  @media (max-width: 960px) { .director { grid-template-columns: 1fr; } }
+</style>

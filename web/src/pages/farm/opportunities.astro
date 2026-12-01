@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+
+const ventures = [
+  ['egg', 'Free-range poultry farm', '1,000–2,000 birds in the two existing sheds.'],
+  ['egg', 'Broiler chicken farm', 'Meat poultry alongside the free-range operation.'],
+  ['home', 'Pig farm', 'Livestock on space already prepared on site.'],
+  ['factory', 'Feed production', 'Livestock and poultry feed for our own farms and the region.'],
+  ['sprout', 'Modern agriculture', 'Building on our micro-irrigation and model farm.'],
+  ['tree', 'Bulk coconut procurement', 'Buying coconuts in bulk from the region.'],
+  ['water', 'Coconut & sesame oil', 'Pressing and selling local oils.'],
+];
+const bring = ['Secure land registered in the company’s name', 'Fencing, water, electricity, office and staff quarters', 'Poultry sheds and grazing fences', 'A transparent company structure with one official bank account', 'A community network at home and across the diaspora'];
+---
+<Base title="Opportunities | Ventures ready to start | Mankatha" description="Poultry, pig and broiler farms, feed production, coconut and sesame oil: ventures ready to launch on Mankatha's five-acre site with new partners." ogImage="farming8">
+  <PageHero
+    crumbs={[['The Farm', '/farm'], ['Opportunities']]}
+    eyebrow="The Farm · Opportunities" icon="briefcase"
+    status={{ label: 'Open to partners', kind: 'open' }}
+    title="Ready to start,"
+    accent="looking for partners."
+    lead="Our five-acre site has land, water, power and buildings in place. These ventures could start straight away with the right investor or operating partner."
+    image="farming8"
+    imageAlt="Cattle in a farm shed"
+  />
+
+  <section class="container section">
+    <SectionHead eyebrow="Ready now" icon="check" title="Seven ventures," accent="one prepared site" />
+    <div class="ventures">
+      {ventures.map(([ic, t, d], i) => (
+        <div class="card reveal" style={`--d:${(i % 4) * 0.07}s`}>
+          <div class="icon-badge"><Icon name={ic} /></div>
+          <h3>{t}</h3>
+          <p class="muted">{d}</p>
+        </div>
+      ))}
+      <div class="card discuss reveal">
+        <span class="status status-discussion">Under discussion</span>
+        <h3 class="mt-1">Value-added, vacuum-packed products</h3>
+        <p class="muted">Local foods processed and packed for longer shelf life and wider markets. In early discussion and technical research.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <div class="panel-dark bring">
+      <div class="reveal">
+        <span class="eyebrow"><Icon name="hand" /> What we bring</span>
+        <h2>You bring the idea. <span class="lime">We bring the ground.</span></h2>
+        <p class="lead mt-1">Three ways to work with us: as an Asset Back Guarantee investor, a Joint Venture partner, or a Products &amp; Service Delivery partner.</p>
+        <div class="btn-row mt-2">
+          <a href="/participate/partners" class="btn btn-lime">Partnership options <Icon name="arrow" class="arrow" /></a>
+          <a href="/contact" class="btn btn-ghost-dark">Talk to us</a>
+        </div>
+      </div>
+      <ul class="check-list reveal">{bring.map((b) => <li><span>{b}</span></li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ventures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .discuss { background: var(--surface-2); border-style: dashed; }
+  .bring { padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .bring h2 { color: #fff; }
+  .lime { color: var(--lime); }
+  .btn-ghost-dark { color: #fff; border-color: rgb(255 255 255 / 30%); }
+  @media (max-width: 1100px) { .ventures { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 960px) { .bring { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .ventures { grid-template-columns: 1fr; } }
+</style>
