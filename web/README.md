@@ -13,6 +13,8 @@ npm run preview    # serve the built dist/ locally
 
 Deploy by uploading `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, or the current host).
 
+**Preview on GitHub Pages:** every push to `main` runs `.github/workflows/deploy.yml`, which builds with `PAGES_BASE=/manga_rewamp` and publishes to https://tetra-vi.github.io/manga_rewamp/. That copy adds the sub-folder to every link and is marked `noindex`. A plain `npm run build` is unaffected and targets www.mankathavvt.com.
+
 ## Where things live
 
 | What | Where |

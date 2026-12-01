@@ -18,6 +18,8 @@ interface Props {
 }
 const { title, description, cta = true, ogImage = 'farming10', jsonLd, intro = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The GitHub Pages copy lives in a sub-folder; it is a preview, so keep it out of search results.
+const isPreview = import.meta.env.BASE_URL !== '/';
 const og = await getImage({ src: photo(ogImage), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 const org = {
@@ -26,7 +28,7 @@ const org = {
   name: site.legalName,
   alternateName: 'Mankatha',
   url: Astro.site?.toString(),
-  logo: new URL('/brand/logo.svg', Astro.site).toString(),
+  logo: new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/logo.svg`, Astro.site).toString(),
   email: site.email,
   telephone: site.phone,
   address: { '@type': 'PostalAddress', streetAddress: 'No 11, Modern Market', addressLocality: 'Valvettithurai', addressRegion: 'Jaffna', addressCountry: 'LK' },
@@ -37,6 +39,7 @@ const org = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
